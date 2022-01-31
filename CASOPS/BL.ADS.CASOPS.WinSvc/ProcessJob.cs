@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using BL.ADS.CASOPS.WinSvc.Services;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,13 +10,24 @@ using System.Text.RegularExpressions;
 
 namespace BL.ADS.CASOPS.WinSvc
 {
-	class ProcessJob
+	public class ProcessJob
 	{
-		
+		private readonly ILogger<ProcessJob> _logger;
+		//private readonly CASOPSContext _dbContext;
+		private readonly EmailSender _emailSender;
+		private readonly IConfigurationSection _configuration;
+
+		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender)
+		{
+			//_logger = logger;
+			//_dbContext = dbContext;
+			_emailSender = emailSender;
+			_configuration = configuration;
+		}
 
 		public void StartFileSystemWatcher()
 		{
-			using var watcher = new FileSystemWatcher(@"C:\\CASOPS");
+			using var watcher = new FileSystemWatcher(_configuration.GetSection("CASOPSService").GetValue<string>("WatchFolder"));
 
 			watcher.NotifyFilter = NotifyFilters.Attributes
 								 | NotifyFilters.CreationTime
@@ -37,20 +50,21 @@ namespace BL.ADS.CASOPS.WinSvc
 		public void OnCreated(object sender, FileSystemEventArgs e)
 		{
 			string path = $"{e.FullPath}";
-
+			string destination;
 			var results = File.ReadAllLines(path).ToList();
 
-			if(Validation(results))
+			if( ValidateEtocFileByRow(results))
 			{
 				//update importfile table
-				MoveFile(path, "C:\\CASOPSArchive");
+				//update NewEtocFileTable
+				destination = _configuration.GetSection("CASOPSService").GetValue<string>("ArchiveFolder");
 			}
 			else
 			{
 				//update importfile table
-				MoveFile(path, "C:\\CASOPSArchive\\ErrorFiles");
-				return;
+				destination = _configuration.GetSection("CASOPSService").GetValue<string>("ErrorFolder");
 			}
+			MoveEtocFile(path, destination);
 			Console.WriteLine(path);
 		}
 
@@ -59,8 +73,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			return value.ToString("yyyyMMddHHmmssffff");
 		}
 	
-
-		bool Validation(List<string> lines)
+		bool ValidateEtocFileByRow(List<string> lines)
 		{
 			var rgx = new Regex(@"^\d{10}$");
 
@@ -96,7 +109,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			return result;
 		}
 
-		public void MoveFile(string filePath, string dest)
+		public void MoveEtocFile(string filePath, string dest)
 		{
 			
 			var fileNameSplit = filePath.Split('\\');

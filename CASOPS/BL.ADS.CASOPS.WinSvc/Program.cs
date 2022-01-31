@@ -2,7 +2,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.IO;
+using Serilog;
 using Topshelf;
+using BL.ADS.CASOPS.WinSvc.Services;
 
 namespace BL.ADS.CASOPS.WinSvc
 {
@@ -12,7 +14,7 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		static void Main(string[] args)
 		{
-			//_serviceProvider = ConfigureServices(new ServiceCollection());
+			_serviceProvider = ConfigureServices(new ServiceCollection());
 
 			try 
 			{
@@ -20,7 +22,9 @@ namespace BL.ADS.CASOPS.WinSvc
 				{
 					hostConfig.Service<CASOPSService>(serviceConfig =>
 					{
-						serviceConfig.ConstructUsing(() => new CASOPSService());
+						var configuration = _serviceProvider.GetRequiredService<IConfiguration>();
+						var emailSender = _serviceProvider.GetRequiredService<EmailSender>();
+						serviceConfig.ConstructUsing(() => new CASOPSService(configuration, emailSender));
 						serviceConfig.WhenStarted(s => s.Start());
 						serviceConfig.WhenStopped(s => s.Stop());
 					});
@@ -33,11 +37,39 @@ namespace BL.ADS.CASOPS.WinSvc
 			}
 			catch (Exception ex)
 			{
+				var emailSender = _serviceProvider.GetRequiredService<EmailSender>();
+
+				emailSender.SendErrorEmail(ex.Message);
+
 				Console.WriteLine("Error {0}",ex.Message);
 				
 			}
 			
 		}
+
+		private static IServiceProvider ConfigureServices(IServiceCollection services)
+		{
+			var config = new ConfigurationBuilder()
+					.SetBasePath(Directory.GetCurrentDirectory())
+					.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+					.Build();
+
+			Log.Logger = new LoggerConfiguration()
+								.ReadFrom.Configuration(config)
+								.CreateLogger();
+
+			services.AddLogging(configure => configure.AddSerilog());
+			services.AddSingleton<IConfiguration>(config);
+			services.AddSingleton<CASOPSService>();
+			services.AddSingleton<EmailSender>();
+
+			//services.AddDbContext<CASOPSContext>(opt =>
+			//	opt.UseSqlServer(config.GetConnectionString("CASOPSConnection")));
+
+			var serviceProvider = services.BuildServiceProvider();
+			return serviceProvider;
 		
+		}
+
 	}
 }
