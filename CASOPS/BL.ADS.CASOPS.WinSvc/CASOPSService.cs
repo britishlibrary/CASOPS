@@ -18,14 +18,14 @@ namespace BL.ADS.CASOPS.WinSvc
 		{
 			_configuration = configuration.GetSection("CASOPSService");
 			_emailSender = emailSender;
-			//_logger = logger;
+			
 		}
 
 		public void Start()
 		{
 			Log.Information("CASOPS Service: Starting Service");
 
-			ProcessJob pJob = new ProcessJob(_configuration,_emailSender);
+			ProcessJob pJob = new ProcessJob(_configuration,_emailSender,_logger);
 
 			pJob.StartFileSystemWatcher();
 			

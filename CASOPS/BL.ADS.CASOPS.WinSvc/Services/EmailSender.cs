@@ -16,13 +16,13 @@ namespace BL.ADS.CASOPS.WinSvc.Services
 
     public EmailSender(IConfiguration configuration)
     {
-      var cmonConfiguration = configuration.GetSection("CASOPSService");
+      var config = configuration.GetSection("CASOPSService");
 
-      _emailNotification = cmonConfiguration.GetValue<bool>("EmailNotification");
-      _host = cmonConfiguration.GetValue<string>("EmailHost");
-      _port = cmonConfiguration.GetValue<int>("EmailPort");
-      _emailTo = cmonConfiguration.GetValue<string>("EmailTo");
-      _emailFrom = cmonConfiguration.GetValue<string>("EmailFrom");
+      _emailNotification = config.GetValue<bool>("EmailNotification");
+      _host = config.GetValue<string>("EmailHost");
+      _port = config.GetValue<int>("EmailPort");
+      _emailTo = config.GetValue<string>("EmailTo");
+      _emailFrom = config.GetValue<string>("EmailFrom");
     }
     public void SendEmail(string emailTo, string subject, string htmlMessage)
     {

@@ -17,9 +17,9 @@ namespace BL.ADS.CASOPS.WinSvc
 		private readonly EmailSender _emailSender;
 		private readonly IConfigurationSection _configuration;
 
-		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender)
+		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender, ILogger<ProcessJob> logger)
 		{
-			//_logger = logger;
+			_logger = logger;
 			//_dbContext = dbContext;
 			_emailSender = emailSender;
 			_configuration = configuration;
@@ -27,7 +27,8 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		public void StartFileSystemWatcher()
 		{
-			using var watcher = new FileSystemWatcher(_configuration.GetSection("CASOPSService").GetValue<string>("WatchFolder"));
+			var t = _configuration.GetSection("CASOPSService").GetValue<string>("WatchFolder");
+			using var watcher = new FileSystemWatcher("C:\\CASOPS");
 
 			watcher.NotifyFilter = NotifyFilters.Attributes
 								 | NotifyFilters.CreationTime
@@ -57,14 +58,20 @@ namespace BL.ADS.CASOPS.WinSvc
 			{
 				//update importfile table
 				//update NewEtocFileTable
-				destination = _configuration.GetSection("CASOPSService").GetValue<string>("ArchiveFolder");
+				destination = "C:\\CASOPSArchive";
 			}
 			else
 			{
 				//update importfile table
-				destination = _configuration.GetSection("CASOPSService").GetValue<string>("ErrorFolder");
+				destination = "C:\\CASOPSArchive\\ErrorFiles";
 			}
+
 			MoveEtocFile(path, destination);
+
+			if (e.ChangeType != WatcherChangeTypes.Changed)
+			{
+				return;
+			}
 			Console.WriteLine(path);
 		}
 
@@ -88,7 +95,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (numOfCols != line.Split(',').Count())
 				{
 					Console.WriteLine("Missing comma(s) at line {0}", lineCount);
-					
+					_logger.LogInformation("Missing comma(s) at line {0}", lineCount);
 					result = false;
 
 					break;
@@ -97,7 +104,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (!rgx.IsMatch(line.Split(',')[0]))
 				{
 					Console.WriteLine("incorrect shelfmark format at line {0}", lineCount);
-
+					_logger.LogInformation("incorrect shelfmark format at line {0}", lineCount);
 					result = false;
 
 					break;

@@ -24,6 +24,7 @@ namespace BL.ADS.CASOPS.WinSvc
 					{
 						var configuration = _serviceProvider.GetRequiredService<IConfiguration>();
 						var emailSender = _serviceProvider.GetRequiredService<EmailSender>();
+						
 						serviceConfig.ConstructUsing(() => new CASOPSService(configuration, emailSender));
 						serviceConfig.WhenStarted(s => s.Start());
 						serviceConfig.WhenStopped(s => s.Stop());
@@ -62,7 +63,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			services.AddSingleton<IConfiguration>(config);
 			services.AddSingleton<CASOPSService>();
 			services.AddSingleton<EmailSender>();
-
+			services.AddSingleton<ProcessJob>();
 			//services.AddDbContext<CASOPSContext>(opt =>
 			//	opt.UseSqlServer(config.GetConnectionString("CASOPSConnection")));
 
