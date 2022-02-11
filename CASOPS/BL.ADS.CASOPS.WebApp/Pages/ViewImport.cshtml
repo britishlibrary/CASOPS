@@ -1,0 +1,56 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.ViewImportModel
+@{
+	ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				Date of Import
+			</th>
+			<th>
+				Status
+			</th>
+			<th>
+				Total Number Of Titles
+			</th>
+			<th>
+				New Titles
+			</th>
+			<th>
+				Deleted Titles
+			</th>
+			<th>
+				ErrorMsg
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+			<tr>
+				<td>
+					@Html.DisplayFor(model => model.ImportFile.ImportDate)
+				</td>
+				<td>
+					@Html.DisplayFor(model => model.ImportFile.Status)
+				</td>
+				<td>
+					@Html.DisplayFor(model => model.ImportFile.TotalNumberOfTitles)
+				</td>
+				<td>
+					@Html.DisplayFor(model => model.ImportFile.NumberOfNewTitles)
+				</td>
+				<td>
+					@Html.DisplayFor(model => model.ImportFile.NumberOfDeletedTitles)
+				</td>
+				<td>
+					@Html.DisplayFor(model => model.ImportFile.ErrorMsg)
+				</td>
+			</tr>
+	
+	</tbody>
+</table>

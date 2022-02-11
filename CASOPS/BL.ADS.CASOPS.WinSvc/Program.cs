@@ -1,10 +1,13 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.IO;
 using Serilog;
 using Topshelf;
 using BL.ADS.CASOPS.WinSvc.Services;
+using BL.ADS.CASOPS.Data2;
+
 
 namespace BL.ADS.CASOPS.WinSvc
 {
@@ -24,8 +27,9 @@ namespace BL.ADS.CASOPS.WinSvc
 					{
 						var configuration = _serviceProvider.GetRequiredService<IConfiguration>();
 						var emailSender = _serviceProvider.GetRequiredService<EmailSender>();
+						var dbContext = _serviceProvider.GetRequiredService<CASContext>();
 						
-						serviceConfig.ConstructUsing(() => new CASOPSService(configuration, emailSender));
+						serviceConfig.ConstructUsing(() => new CASOPSService(configuration, emailSender, dbContext));
 						serviceConfig.WhenStarted(s => s.Start());
 						serviceConfig.WhenStopped(s => s.Stop());
 					});
@@ -64,8 +68,10 @@ namespace BL.ADS.CASOPS.WinSvc
 			services.AddSingleton<CASOPSService>();
 			services.AddSingleton<EmailSender>();
 			services.AddSingleton<ProcessJob>();
-			//services.AddDbContext<CASOPSContext>(opt =>
-			//	opt.UseSqlServer(config.GetConnectionString("CASOPSConnection")));
+			services.AddDbContext<CASContext>(opt =>
+			  opt.UseSqlServer(config.GetConnectionString("CASOPSConnection")));
+			//services.AddDbContext<CASContext>(opt =>
+			//opt.UseSqlServer("Data source = LTWX205779\\SQLEXPRESS; Initial Catalog=CAS"));
 
 			var serviceProvider = services.BuildServiceProvider();
 			return serviceProvider;

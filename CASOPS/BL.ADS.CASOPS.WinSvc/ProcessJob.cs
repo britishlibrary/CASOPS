@@ -1,4 +1,6 @@
-﻿using BL.ADS.CASOPS.WinSvc.Services;
+﻿using BL.ADS.CASOPS.Data2;
+using BL.ADS.CASOPS.Domain2;
+using BL.ADS.CASOPS.WinSvc.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System;
@@ -7,28 +9,29 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace BL.ADS.CASOPS.WinSvc
 {
 	public class ProcessJob
 	{
 		private readonly ILogger<ProcessJob> _logger;
-		//private readonly CASOPSContext _dbContext;
+		private readonly CASContext _dbContext;
 		private readonly EmailSender _emailSender;
 		private readonly IConfigurationSection _configuration;
 
-		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender, ILogger<ProcessJob> logger)
+		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender, ILogger<ProcessJob> logger, CASContext dbContext)
 		{
 			_logger = logger;
-			//_dbContext = dbContext;
+			_dbContext = dbContext;
 			_emailSender = emailSender;
 			_configuration = configuration;
 		}
 
 		public void StartFileSystemWatcher()
 		{
-			var t = _configuration.GetSection("CASOPSService").GetValue<string>("WatchFolder");
-			using var watcher = new FileSystemWatcher("C:\\CASOPS");
+			var watchFolder = _configuration.GetValue<string>("WatchFolder");
+			using var watcher = new FileSystemWatcher(watchFolder);
 
 			watcher.NotifyFilter = NotifyFilters.Attributes
 								 | NotifyFilters.CreationTime
@@ -40,7 +43,7 @@ namespace BL.ADS.CASOPS.WinSvc
 								 | NotifyFilters.Size;
 
 			watcher.Created += OnCreated;
-			watcher.Filter = "Etoc.txt";
+			watcher.Filter = _configuration.GetValue<string>("FileName");
 			watcher.IncludeSubdirectories = false;
 			watcher.EnableRaisingEvents = true;
 
@@ -48,7 +51,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			Console.ReadLine();
 		}
 
-		public void OnCreated(object sender, FileSystemEventArgs e)
+		public async void OnCreated(object sender, FileSystemEventArgs e)
 		{
 			string path = $"{e.FullPath}";
 			string destination;
@@ -56,14 +59,17 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			if( ValidateEtocFileByRow(results))
 			{
-				//update importfile table
-				//update NewEtocFileTable
-				destination = "C:\\CASOPSArchive";
+				var rId = await AddRecord("Processing...");
+				Console.WriteLine("Loading Etoc....");
+				await LoadEtocFileTable(results);
+				await UpdateRecord(rId);
+				destination = _configuration.GetValue<string>("ArchiveFolder");
+				Console.WriteLine("Loaded");
 			}
 			else
 			{
-				//update importfile table
-				destination = "C:\\CASOPSArchive\\ErrorFiles";
+				await AddRecord("Failed");
+				destination = _configuration.GetValue<string>("ErrorFolder"); ;
 			}
 
 			MoveEtocFile(path, destination);
@@ -127,6 +133,85 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			File.Move(filePath, dest + "\\" + timeStamp + fileName);
 
+		}
+
+		private  async Task<int> AddRecord(string status)
+		{
+			var dt = DateTime.Now;
+
+			var newRecord = new ImportFile()
+			{
+				Status = status,
+				ImportDate = dt
+			};
+
+			 _dbContext.ImportFiles.Add(newRecord);
+
+			await _dbContext.SaveChangesAsync();
+
+			var recordId = _dbContext.ImportFiles.Where(x => x.ImportDate == dt)
+																					 .Select(x => x.Id)
+																					 .Single();
+
+			return recordId;
+		}
+
+		private async Task UpdateRecord(int Id)
+		{
+			var newTitles = _dbContext.NewEtocFiles.Where(x=>x.Status=="N").Count();
+			var totalTitles = _dbContext.NewEtocFiles.Count();
+			var record = _dbContext.ImportFiles.Where(x => x.Id == Id)
+																				 .Single();
+
+			record.NumberOfDeletedTitles = "";
+			record.NumberOfNewTitles = newTitles.ToString();
+			record.TotalNumberOfTitles = totalTitles.ToString();
+			record.Status = "Loaded";
+
+			_dbContext.ImportFiles.Update(record);
+
+			await _dbContext.SaveChangesAsync();
+				
+		}
+
+		private async Task LoadEtocFileTable(List<string> lines)
+		{
+
+			//dbContext.Database.ExecuteSqlCommand("TRUNCATE TABLE Customer");
+
+			var status = "";
+
+			foreach (var line in lines)
+			{
+				string shelfmark = line.Split(',')[0].Insert(4, ".");
+
+				if (!string.IsNullOrEmpty(shelfmark))
+				{
+					if (_dbContext.MasterLists.Where(s => s.Shelfmark == shelfmark).Any())
+					{
+						status = "U";
+					}
+					else
+					{
+						status = "N";
+					}
+					var newRecord = new NewEtocFile()
+					{
+						Shelfmark = line.Split(',')[0].Insert(4, "."),
+						Issn = line.Split(',')[1].Insert(4, "-"),
+						Title = line.Split(',')[2],
+						Status = status,
+						Copy = line.Split(',')[4],
+						Copies = line.Split(',')[5],
+						Freq = line.Split(',')[6],
+						Cty = line.Split(',')[7],
+						Rr = line.Split(',')[8],
+						Cs = line.Split(',')[9],
+					};
+					_dbContext.NewEtocFiles.Add(newRecord);
+				}
+			}
+			await _dbContext.SaveChangesAsync();
 		}
 	}
 }
