@@ -81,6 +81,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			Console.WriteLine(path);
 		}
 
+
 		public string GetTimestamp(DateTime value)
 		{
 			return value.ToString("yyyyMMddHHmmssffff");
@@ -158,12 +159,20 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		private async Task UpdateRecord(int Id)
 		{
+			var mlTotal = _dbContext.MasterLists.Where(x => x.Status == "l").Select(x => x.Shelfmark).ToList();
+
+			var neTotal = _dbContext.NewEtocFiles.Select(x => x.Shelfmark).ToList();
+
+			var deletedTitles = neTotal.Except(mlTotal).Count();
+
 			var newTitles = _dbContext.NewEtocFiles.Where(x=>x.Status=="N").Count();
+
 			var totalTitles = _dbContext.NewEtocFiles.Count();
+
 			var record = _dbContext.ImportFiles.Where(x => x.Id == Id)
 																				 .Single();
 
-			record.NumberOfDeletedTitles = "";
+			record.NumberOfDeletedTitles = deletedTitles.ToString(); 
 			record.NumberOfNewTitles = newTitles.ToString();
 			record.TotalNumberOfTitles = totalTitles.ToString();
 			record.Status = "Loaded";
@@ -176,8 +185,7 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		private async Task LoadEtocFileTable(List<string> lines)
 		{
-
-			//dbContext.Database.ExecuteSqlCommand("TRUNCATE TABLE Customer");
+			//need to delete from NewEtocFileTable first		
 
 			var status = "";
 
