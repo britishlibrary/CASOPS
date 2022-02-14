@@ -1,6 +1,7 @@
 ﻿using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
 using BL.ADS.CASOPS.WinSvc.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System;
@@ -186,6 +187,9 @@ namespace BL.ADS.CASOPS.WinSvc
 		private async Task LoadEtocFileTable(List<string> lines)
 		{
 			//need to delete from NewEtocFileTable first		
+			_dbContext.Database.ExecuteSqlRaw("Delete From New_Etoc_File", "");
+
+			await _dbContext.SaveChangesAsync();
 
 			var status = "";
 

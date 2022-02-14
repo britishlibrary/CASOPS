@@ -1,10 +1,10 @@
 ﻿@page
 @model BL.ADS.CASOPS.WebApp.Pages.ViewImportModel
 @{
-	ViewData["Title"] = "Details";
+	ViewData["Title"] = "Master List Import";
 }
 
-<h1>Details</h1>
+<h1>Master List Imports</h1>
 
 <table class="table">
 	<thead>
@@ -31,26 +31,28 @@
 		</tr>
 	</thead>
 	<tbody>
-			<tr>
-				<td>
-					@Html.DisplayFor(model => model.ImportFile.ImportDate)
-				</td>
-				<td>
-					@Html.DisplayFor(model => model.ImportFile.Status)
-				</td>
-				<td>
-					@Html.DisplayFor(model => model.ImportFile.TotalNumberOfTitles)
-				</td>
-				<td>
-					@Html.DisplayFor(model => model.ImportFile.NumberOfNewTitles)
-				</td>
-				<td>
-					@Html.DisplayFor(model => model.ImportFile.NumberOfDeletedTitles)
-				</td>
-				<td>
-					@Html.DisplayFor(model => model.ImportFile.ErrorMsg)
-				</td>
-			</tr>
-	
-	</tbody>
+		@foreach (var item in Model.ImportFile.OrderByDescending(o=>o.ImportDate))
+			{
+				<tr>
+					<td>
+						@Html.DisplayFor(model => item.ImportDate)
+					</td>
+					<td>
+						@Html.DisplayFor(model => item.Status)
+					</td>
+					<td>
+						@Html.DisplayFor(model => item.TotalNumberOfTitles)
+					</td>
+					<td>
+						@Html.DisplayFor(model => item.NumberOfNewTitles)
+					</td>
+					<td>
+						@Html.DisplayFor(model => item.NumberOfDeletedTitles)
+					</td>
+					<td>
+						@Html.DisplayFor(model => item.ErrorMsg)
+					</td>
+				</tr>
+			}
+		</tbody>
 </table>

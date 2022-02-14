@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Domain2;
 using BL.ADS.CASOPS.Data2;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Collections.Generic;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
@@ -18,13 +19,11 @@ namespace BL.ADS.CASOPS.WebApp.Pages
            _context = context;
         }
 
-        public ImportFile ImportFile { get; set; }
+        public List<ImportFile> ImportFile { get; set; }
 
         public async Task OnGetAsync()
         {
-          int idx = await _context.ImportFiles.MaxAsync(i => i.Id);
-
-          ImportFile = await _context.ImportFiles.FirstOrDefaultAsync(i => i.Id == idx);
+          ImportFile = await _context.ImportFiles.ToListAsync();
         }
-  }
+    }
 }
