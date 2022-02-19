@@ -1,6 +1,5 @@
 
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Domain2;
 using BL.ADS.CASOPS.Data2;
@@ -9,7 +8,7 @@ using System.Collections.Generic;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
-    public class ViewImportModel : PageModel
+	public class ViewImportModel : PageModel
     {
 
         private readonly CASContext _context;

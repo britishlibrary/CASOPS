@@ -29,6 +29,7 @@ namespace BL.ADS.CASOPS.WinSvc
 						var emailSender = _serviceProvider.GetRequiredService<EmailSender>();
 						var dbContext = _serviceProvider.GetRequiredService<CASContext>();
 						
+
 						serviceConfig.ConstructUsing(() => new CASOPSService(configuration, emailSender, dbContext));
 						serviceConfig.WhenStarted(s => s.Start());
 						serviceConfig.WhenStopped(s => s.Stop());
@@ -70,9 +71,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			services.AddSingleton<ProcessJob>();
 			services.AddDbContext<CASContext>(opt =>
 			  opt.UseSqlServer(config.GetConnectionString("CASOPSConnection")));
-			//services.AddDbContext<CASContext>(opt =>
-			//opt.UseSqlServer("Data source = LTWX205779\\SQLEXPRESS; Initial Catalog=CAS"));
-
+		
 			var serviceProvider = services.BuildServiceProvider();
 			return serviceProvider;
 		

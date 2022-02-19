@@ -57,29 +57,44 @@ namespace BL.ADS.CASOPS.WinSvc
 			string path = $"{e.FullPath}";
 			string destination;
 			var results = File.ReadAllLines(path).ToList();
+			
+			//_logger.LogInformation("Starting Processing");
 
-			if( ValidateEtocFileByRow(results))
+			try 
 			{
-				var rId = await AddRecord("Processing...");
-				Console.WriteLine("Loading Etoc....");
-				await LoadEtocFileTable(results);
-				await UpdateRecord(rId);
-				destination = _configuration.GetValue<string>("ArchiveFolder");
-				Console.WriteLine("Loaded");
-			}
-			else
-			{
-				await AddRecord("Failed");
-				destination = _configuration.GetValue<string>("ErrorFolder"); ;
-			}
+				if (ValidateEtocFileByRow(results))
+				{
+					var rId = await AddRecord("Processing...");
+					Console.WriteLine("Loading Etoc....");
+					await LoadEtocFileTable(results);
+					Console.WriteLine("Updating ImportFile table");
+					await UpdateRecord(rId);
+					destination = _configuration.GetValue<string>("ArchiveFolder");
+					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
+				}
+				else
+				{
+					await AddRecord("Failed");
+					destination = _configuration.GetValue<string>("ErrorFolder"); 
+				}
 
-			MoveEtocFile(path, destination);
+				MoveEtocFile(path, destination);
 
-			if (e.ChangeType != WatcherChangeTypes.Changed)
-			{
-				return;
+				if (e.ChangeType != WatcherChangeTypes.Changed)
+				{
+					return;
+				}
+				
 			}
-			Console.WriteLine(path);
+			catch(Exception ex)
+			{
+				//_logger.LogError(ex, ex.Message);
+
+				_emailSender.SendErrorEmail(ex.Message);
+			}
+			Console.WriteLine("Completed processing");
+			//_logger.LogInformation("Completed processing ");
+
 		}
 
 
@@ -103,7 +118,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (numOfCols != line.Split(',').Count())
 				{
 					Console.WriteLine("Missing comma(s) at line {0}", lineCount);
-					_logger.LogInformation("Missing comma(s) at line {0}", lineCount);
+					//_logger.LogInformation("Missing comma(s) at line {0}", lineCount);
 					result = false;
 
 					break;
@@ -112,7 +127,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (!rgx.IsMatch(line.Split(',')[0]))
 				{
 					Console.WriteLine("incorrect shelfmark format at line {0}", lineCount);
-					_logger.LogInformation("incorrect shelfmark format at line {0}", lineCount);
+					//_logger.LogInformation("incorrect shelfmark format at line {0}", lineCount);
 					result = false;
 
 					break;
@@ -181,13 +196,20 @@ namespace BL.ADS.CASOPS.WinSvc
 			_dbContext.ImportFiles.Update(record);
 
 			await _dbContext.SaveChangesAsync();
-				
+
+			//_logger.LogInformation("Updated ImportFile table");
+
 		}
 
 		private async Task LoadEtocFileTable(List<string> lines)
 		{
 			//need to delete from NewEtocFileTable first		
 			_dbContext.Database.ExecuteSqlRaw("Delete From New_Etoc_File", "");
+
+			await _dbContext.SaveChangesAsync();
+
+			//need to reseed NewEtocFileTable	
+			_dbContext.Database.ExecuteSqlRaw("DBCC CHECKIDENT('New_Etoc_File', RESEED, 0)");
 
 			await _dbContext.SaveChangesAsync();
 
@@ -224,6 +246,13 @@ namespace BL.ADS.CASOPS.WinSvc
 				}
 			}
 			await _dbContext.SaveChangesAsync();
+		}
+
+		private async Task LoadMasterListTable()
+		{
+			await _dbContext.SaveChangesAsync();
+
+			//_logger.LogInformation("Updated MasterList table");
 		}
 	}
 }
