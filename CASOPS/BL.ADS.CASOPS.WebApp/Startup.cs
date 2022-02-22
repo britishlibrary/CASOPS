@@ -52,6 +52,17 @@ namespace BL.ADS.CASOPS.WebApp
             }
 
             app.UseHttpsRedirection();
+
+            app.UseStatusCodePages(context =>
+            {
+              if (context.HttpContext.Response.StatusCode == 403)
+              {
+                context.HttpContext.Response.Redirect("/NotAuthorised");
+              }
+
+              return System.Threading.Tasks.Task.CompletedTask;
+            });
+
             app.UseStaticFiles();
 
             app.UseRouting();
