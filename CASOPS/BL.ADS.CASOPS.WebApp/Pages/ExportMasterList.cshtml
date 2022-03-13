@@ -4,35 +4,39 @@
 	ViewData["Title"] = "Export MasterList";
 }
 <h4> Export MasterList</h4>
-<div class="form-group">
-	<button asp-page-handler="View" id="btn_Export" class="btn btn-default">Export</button>
+<form method="post">
+	<div class="form-group">
+		<button asp-page-handler="View" id="btn_Export" class="btn btn-default">Export</button>
+		<br />
+	</div>
 	<br />
-</div>
-<br />
-<h4> Export History</h4>
-<table class="table">
-	<thead>
-		<tr>
-			<th>
-				Date
-			</th>
-			<th>
-				Status
-			</th>
-			<th></th>
-		</tr>
-	</thead>
-	<tbody>
-		@foreach (var item in Model.ExportFile.OrderByDescending(o => o.DateExportedRequested))
-		{
+
+	<h4> Export History</h4>
+	<table class="table">
+		<thead>
 			<tr>
-				<td>
-					@Html.DisplayFor(model => item.DateExportedRequested)
-				</td>
-				<td>
-					@Html.DisplayFor(model => item.Status)
-				</td>
+				<th>
+					Date
+				</th>
+				<th>
+					Status
+				</th>
+				<th></th>
 			</tr>
-		}
-	</tbody>
-</table>
+		</thead>
+		<tbody>
+			@foreach (var item in Model.ExportFile.OrderByDescending(o => o.DateExportedRequested))
+			{
+				<tr>
+					<td>
+						@Html.DisplayFor(model => item.DateExportedRequested)
+					</td>
+					<td>
+						@Html.DisplayFor(model => item.Status)
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</form>
+	

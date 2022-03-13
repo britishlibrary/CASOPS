@@ -39,7 +39,7 @@ namespace BL.ADS.CASOPS.Data2
       {
         entity.ToTable("Export_Files", "dbo");
 
-        entity.Property(e => e.Id).ValueGeneratedNever();
+        entity.Property(e => e.Id).HasColumnName("Id");
 
         entity.Property(e => e.DateExportedRequested).HasColumnType("datetime");
 
