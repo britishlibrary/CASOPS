@@ -34,8 +34,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
     public async Task OnPostAsync()
     {
-      await ProcessMasterList();
-      await UpdateExportFile("Completed");
+      await GenerateMasterList();
+      
       ExportFile = await _dbContext.ExportFiles.ToListAsync();
     }
 
@@ -65,7 +65,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
     }
 
-    private async Task ProcessMasterList()
+    private async Task GenerateMasterList()
     {
       //var blMasterList = _configuration.GetValue<string>("ArchiveFolder");
       var blMasterList = @"C:\CASOPSArchive\Export\blMasterList.csv";
@@ -100,6 +100,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
 
         cc.Write(results, blMasterList, outputFileDescription);
+
+        await UpdateExportFile("Completed");
       }
       catch(Exception e)
 			{
