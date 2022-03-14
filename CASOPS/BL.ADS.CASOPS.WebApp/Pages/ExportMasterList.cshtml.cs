@@ -49,6 +49,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         var newRecord = new ExportFile()
         {
           Status = state,
+          Type = "masterlist",
           DateExportedRequested = dt
         };
 
@@ -68,7 +69,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
     private async Task GenerateMasterList()
     {
       //var blMasterList = _configuration.GetValue<string>("ArchiveFolder");
-      var blMasterList = @"C:\CASOPSArchive\Export\blMasterList.csv";
+      var blMasterList = @"C:\CASOPSArchive\Export\blMaster.txt";
 
       CsvContext cc = new CsvContext();
 

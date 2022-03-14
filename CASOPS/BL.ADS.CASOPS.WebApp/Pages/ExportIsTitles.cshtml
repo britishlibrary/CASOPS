@@ -1,0 +1,44 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.ExportIsTitlesModel
+
+@{
+    ViewData["Title"] = "ExportIsTitles";
+}
+
+<h1>Export IsTitles</h1>
+
+<form method="post">
+	<div class="form-group">
+		<button asp-page-handler="View" id="btn_Export" class="btn btn-default">Export</button>
+		<br />
+	</div>
+	<br />
+
+	<h4> Export History</h4>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>
+					Date
+				</th>
+				<th>
+					Status
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model.ExportFile.Where(t=>t.Type== "istitles").OrderByDescending(o => o.DateExportedRequested))
+			{
+				<tr>
+					<td>
+						@Html.DisplayFor(model => item.DateExportedRequested)
+					</td>
+					<td>
+						@Html.DisplayFor(model => item.Status)
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</form>

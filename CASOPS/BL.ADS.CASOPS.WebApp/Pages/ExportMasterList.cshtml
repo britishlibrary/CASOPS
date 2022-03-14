@@ -25,7 +25,7 @@
 			</tr>
 		</thead>
 		<tbody>
-			@foreach (var item in Model.ExportFile.OrderByDescending(o => o.DateExportedRequested))
+			@foreach (var item in Model.ExportFile.Where(t => t.Type == "masterlist").OrderByDescending(o => o.DateExportedRequested))
 			{
 				<tr>
 					<td>
