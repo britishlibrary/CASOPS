@@ -10,6 +10,7 @@ using Microsoft.Extensions.Configuration;
 using System.Linq;
 using System;
 using LINQtoCSV;
+using System.IO;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
@@ -102,6 +103,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
         cc.Write(results, blMasterList, outputFileDescription);
 
+        GenerateHDRFile();
+
         await UpdateExportFile("Completed");
       }
       catch(Exception e)
@@ -109,6 +112,29 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         var err = e.Message;
         await UpdateExportFile("Failed");
 			}
+    }
+    private void  GenerateHDRFile()
+    {
+      var date = DateTime.Now;
+      string[] lines = {
+        "Date:                 " + date,
+        "",
+        "Filename:             BLMASTER.ZIP",
+        "",
+        "Containing:           BLMASTER.TXT",
+        "                      BLMASTER.HDR",
+        "",
+        "Description:          Current list of ETOC flagged titles",
+        "",
+        "If you have any problems with these files in this transmission then please",
+        "contact +44 1937 546127 or +44 1937 546464"
+       };
+      using StreamWriter file = new(@"C:\CASOPSArchive\Export\BLMASTER.hdr");
+
+      foreach (string line in lines)
+      {
+        file.WriteLine(line);
+      }
     }
 
   }
