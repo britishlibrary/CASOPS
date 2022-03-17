@@ -248,7 +248,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			await _dbContext.SaveChangesAsync();
 		}
 
-		private async Task LoadMasterListTable()
+		private async Task UPdateMasterListTable()
 		{
 			await _dbContext.SaveChangesAsync();
 
