@@ -7,7 +7,7 @@ using Serilog;
 using Topshelf;
 using BL.ADS.CASOPS.WinSvc.Services;
 using BL.ADS.CASOPS.Data2;
-
+using System.Reflection;
 
 namespace BL.ADS.CASOPS.WinSvc
 {
@@ -56,7 +56,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		private static IServiceProvider ConfigureServices(IServiceCollection services)
 		{
 			var config = new ConfigurationBuilder()
-					.SetBasePath(Directory.GetCurrentDirectory())
+					.SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location))
 					.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
 					.Build();
 
