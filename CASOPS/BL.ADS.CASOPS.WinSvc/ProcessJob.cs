@@ -250,6 +250,29 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		private async Task UPdateMasterListTable()
 		{
+			var uResults = _dbContext.NewEtocFiles.Where(x => x.Status == "U").ToList();
+			foreach(var uResult in uResults)
+			{
+
+			}
+			var nResults = _dbContext.NewEtocFiles.Where(x => x.Status == "N").ToList();
+			var ml = new MasterList();
+			foreach (var nResult in nResults)
+			{
+				ml.Shelfmark = nResult.Shelfmark;
+				ml.Issn = nResult.Issn;
+				ml.Title = nResult.Title;
+				ml.Status = nResult.Status;
+				ml.Copy = nResult.Copy;
+				//ml.Copies = (byte)nResult.Copies;
+				ml.Freq = nResult.Freq;
+				ml.Cty = nResult.Cty;
+				ml.Rr = nResult.Rr;
+				ml.Cs = nResult.Cs;
+
+				_dbContext.MasterLists.Add(ml);
+			}
+			
 			await _dbContext.SaveChangesAsync();
 
 			//_logger.LogInformation("Updated MasterList table");
