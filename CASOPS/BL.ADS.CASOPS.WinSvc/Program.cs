@@ -35,10 +35,10 @@ namespace BL.ADS.CASOPS.WinSvc
 						serviceConfig.WhenStopped(s => s.Stop());
 					});
 					//Setup Account that window service use to run.  
-					hostConfig.RunAsLocalSystem();
-					hostConfig.SetServiceName("CASOPSService");
-					hostConfig.SetDisplayName("CASOPSService");
-					hostConfig.SetDescription("Windows service which imports and processes the CASOPS etoc file");
+					//hostConfig.RunAsLocalSystem();
+					//hostConfig.SetServiceName("CASOPSService");
+					//hostConfig.SetDisplayName("CASOPSService");
+					//hostConfig.SetDescription("Windows service which imports and processes the CASOPS etoc file");
 				});
 			}
 			catch (Exception ex)
