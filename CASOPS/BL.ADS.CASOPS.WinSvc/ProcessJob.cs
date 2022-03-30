@@ -64,12 +64,14 @@ namespace BL.ADS.CASOPS.WinSvc
 			{
 				if (ValidateEtocFileByRow(results))
 				{
-					var rId = await AddRecord("Processing...");
-					Console.WriteLine("Loading Etoc....");
-					await LoadEtocFileTable(results);
-					Console.WriteLine("Updating ImportFile table");
-					await UpdateRecord(rId);
-					destination = _configuration.GetValue<string>("ArchiveFolder");
+					//var rId = await AddRecord("Processing...");
+					//Console.WriteLine("Loading Etoc....");
+					//await LoadEtocFileTable(results);
+					//Console.WriteLine("Updating ImportFile table");
+					//await UpdateRecord(rId);
+					//destination = _configuration.GetValue<string>("ArchiveFolder");
+					Console.WriteLine("Updating MasterList table");
+					await UPdateMasterListTable();
 					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
 				}
 				else
@@ -78,7 +80,7 @@ namespace BL.ADS.CASOPS.WinSvc
 					destination = _configuration.GetValue<string>("ErrorFolder"); 
 				}
 
-				MoveEtocFile(path, destination);
+				//MoveEtocFile(path, destination);
 
 				if (e.ChangeType != WatcherChangeTypes.Changed)
 				{
@@ -250,25 +252,45 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		private async Task UPdateMasterListTable()
 		{
+			//var idList = new string[] { "0006.300000", "5070.675000", "5069.099100" };
+			//var uResults = _dbContext.NewEtocFiles.Where(f => idList.Contains(f.Shelfmark)).ToList();
 			var uResults = _dbContext.NewEtocFiles.Where(x => x.Status == "U").ToList();
-			foreach(var uResult in uResults)
-			{
 
+			foreach (var uResult in uResults)
+			{
+				var mResult = _dbContext.MasterLists.Where(x => x.Shelfmark == uResult.Shelfmark).Single();
+				mResult.Title = uResult.Title;
+				mResult.Status = "l";
+				mResult.Copy = uResult.Copy;
+				//mResult.Copies = uResult.Copies;
+				mResult.Freq = uResult.Freq;
+				mResult.Cty = uResult.Cty;
+				mResult.Rr = uResult.Rr;
+				mResult.Cs = uResult.Cs;
+
+				_dbContext.MasterLists.Update(mResult);
 			}
+			await _dbContext.SaveChangesAsync();
+
+
 			var nResults = _dbContext.NewEtocFiles.Where(x => x.Status == "N").ToList();
-			var ml = new MasterList();
+			
 			foreach (var nResult in nResults)
 			{
-				ml.Shelfmark = nResult.Shelfmark;
-				ml.Issn = nResult.Issn;
-				ml.Title = nResult.Title;
-				ml.Status = nResult.Status;
-				ml.Copy = nResult.Copy;
-				//ml.Copies = (byte)nResult.Copies;
-				ml.Freq = nResult.Freq;
-				ml.Cty = nResult.Cty;
-				ml.Rr = nResult.Rr;
-				ml.Cs = nResult.Cs;
+				var ml = new MasterList
+				{
+					Shelfmark = nResult.Shelfmark,
+					Issn = nResult.Issn,
+					Title = nResult.Title,
+					Status = "l",
+					Copy = nResult.Copy,
+					Added = DateTime.Now,
+					//ml.Copies = (byte)nResult.Copies;
+					Freq = nResult.Freq,
+					Cty = nResult.Cty,
+					Rr = nResult.Rr,
+					Cs = nResult.Cs
+				};
 
 				_dbContext.MasterLists.Add(ml);
 			}
