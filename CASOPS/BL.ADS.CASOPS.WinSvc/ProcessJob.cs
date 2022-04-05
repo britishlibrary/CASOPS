@@ -55,7 +55,13 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		public async void OnCreated(object sender, FileSystemEventArgs e)
 		{
+			//This will lock the execution until the file is ready
+			//TODO: Add some logic to make it async and cancelable
+			
 			string path = $"{e.FullPath}";
+
+			while (!IsFileReady(path)) { }
+
 			string destination;
 			var results = File.ReadAllLines(path).ToList();
 			
@@ -65,14 +71,14 @@ namespace BL.ADS.CASOPS.WinSvc
 			{
 				if (ValidateEtocFileByRow(results))
 				{
-					//var rId = await AddRecord("Processing...");
-					//Console.WriteLine("Loading Etoc....");
-					//await LoadEtocFileTable(results);
-					//Console.WriteLine("Updating ImportFile table");
-					//await UpdateRecord(rId);
-					//destination = _configuration.GetValue<string>("ArchiveFolder");
+					var rId = await AddRecord("Processing...");
+					Console.WriteLine("Loading Etoc....");
+					await LoadEtocFileTable(results);
+					Console.WriteLine("Updating ImportFile table");
+					await UpdateRecord(rId);
+					destination = _configuration.GetValue<string>("ArchiveFolder");
 					Console.WriteLine("Updating MasterList table");
-					await UPdateMasterListTable();
+					//await UPdateMasterListTable();
 					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
 				}
 				else
@@ -81,7 +87,7 @@ namespace BL.ADS.CASOPS.WinSvc
 					destination = _configuration.GetValue<string>("ErrorFolder"); 
 				}
 
-				//MoveEtocFile(path, destination);
+				MoveEtocFile(path, destination);
 
 				if (e.ChangeType != WatcherChangeTypes.Changed)
 				{
@@ -91,12 +97,12 @@ namespace BL.ADS.CASOPS.WinSvc
 			}
 			catch(Exception ex)
 			{
-				//_logger.LogError(ex, ex.Message);
+				_logger.LogError(ex, ex.Message);
 
 				_emailSender.SendErrorEmail(ex.Message);
 			}
 			Console.WriteLine("Completed processing");
-			//_logger.LogInformation("Completed processing ");
+			_logger.LogInformation("Completed processing ");
 
 		}
 
@@ -141,7 +147,20 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			return result;
 		}
-
+		public bool IsFileReady(string filename)
+		{
+			// If the file can be opened for exclusive access it means that the file
+			// is no longer locked by another process.
+			try
+			{
+				using (FileStream inputStream = File.Open(filename, FileMode.Open, FileAccess.Read, FileShare.None))
+					return inputStream.Length > 0;
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
 		public void MoveEtocFile(string filePath, string dest)
 		{
 			
