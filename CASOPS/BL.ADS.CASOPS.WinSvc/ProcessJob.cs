@@ -4,11 +4,11 @@ using BL.ADS.CASOPS.WinSvc.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 //test comment by Peter 5
@@ -48,43 +48,51 @@ namespace BL.ADS.CASOPS.WinSvc
 			watcher.Filter = _configuration.GetValue<string>("FileName");
 			watcher.IncludeSubdirectories = false;
 			watcher.EnableRaisingEvents = true;
-
+			Log.Information("FileSystemWatcher started");
 			Console.WriteLine("Press enter to exit.");
 			Console.ReadLine();
 		}
 
 		public async void OnCreated(object sender, FileSystemEventArgs e)
 		{
-			//This will lock the execution until the file is ready
-			//TODO: Add some logic to make it async and cancelable
-			
-			string path = $"{e.FullPath}";
-
-			while (!IsFileReady(path)) { }
-
-			string destination;
-			var results = File.ReadAllLines(path).ToList();
-			
-			//_logger.LogInformation("Starting Processing");
-
-			try 
+			try
 			{
+				string path = $"{e.FullPath}";
+
+				//This will lock the execution until the file is ready
+				//TODO: Add some logic to make it async and cancelable
+				while (!IsFileReady(path)) { }
+
+				string destination;
+
+				var results = File.ReadAllLines(path).ToList();
+			
+				Log.Information("Starting Processing File");
+
+			
 				if (ValidateEtocFileByRow(results))
 				{
 					var rId = await AddRecord("Processing...");
+					Log.Information("Loading Etoc....");
 					Console.WriteLine("Loading Etoc....");
 					await LoadEtocFileTable(results);
+					Log.Information("Updating ImportFile table");
 					Console.WriteLine("Updating ImportFile table");
 					await UpdateRecord(rId);
 					destination = _configuration.GetValue<string>("ArchiveFolder");
+					Log.Information("Updating MasterList table");
 					Console.WriteLine("Updating MasterList table");
 					//await UPdateMasterListTable();
+					Log.Information("Updated MasterList table");
+					Console.WriteLine("Updated MasterList table");
 					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
 				}
 				else
 				{
 					await AddRecord("Failed");
-					destination = _configuration.GetValue<string>("ErrorFolder"); 
+					destination = _configuration.GetValue<string>("ErrorFolder");
+					Log.Information("File validation failure");
+					Console.WriteLine("File validation failure");
 				}
 
 				MoveEtocFile(path, destination);
@@ -97,12 +105,11 @@ namespace BL.ADS.CASOPS.WinSvc
 			}
 			catch(Exception ex)
 			{
-				_logger.LogError(ex, ex.Message);
-
-				_emailSender.SendErrorEmail(ex.Message);
+				Log.Error(ex, ex.InnerException.Message);
+				_emailSender.SendErrorEmail(ex.InnerException.Message);
 			}
-			Console.WriteLine("Completed processing");
-			_logger.LogInformation("Completed processing ");
+			Console.WriteLine("File processing completed");
+			Log.Information("File processing completed");
 
 		}
 
@@ -127,7 +134,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (numOfCols != line.Split(',').Count())
 				{
 					Console.WriteLine("Missing comma(s) at line {0}", lineCount);
-					//_logger.LogInformation("Missing comma(s) at line {0}", lineCount);
+					Log.Error("Missing comma(s) at line {0}", lineCount);
 					result = false;
 
 					break;
@@ -136,7 +143,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (!rgx.IsMatch(line.Split(',')[0]))
 				{
 					Console.WriteLine("incorrect shelfmark format at line {0}", lineCount);
-					//_logger.LogInformation("incorrect shelfmark format at line {0}", lineCount);
+					Log.Error("incorrect shelfmark format at line {0}", lineCount);
 					result = false;
 
 					break;
@@ -219,7 +226,7 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			await _dbContext.SaveChangesAsync();
 
-			//_logger.LogInformation("Updated ImportFile table");
+			Log.Information("Updated ImportFile table");
 
 		}
 
@@ -317,7 +324,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			
 			await _dbContext.SaveChangesAsync();
 
-			//_logger.LogInformation("Updated MasterList table");
+			Log.Information("Updated MasterList table");
 		}
 	}
 }
