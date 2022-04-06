@@ -21,6 +21,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		private readonly CASContext _dbContext;
 		private readonly EmailSender _emailSender;
 		private readonly IConfigurationSection _configuration;
+		private FileSystemWatcher _watcher;
 
 		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender, ILogger<ProcessJob> logger, CASContext dbContext)
 		{
@@ -32,10 +33,11 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		public void StartFileSystemWatcher()
 		{
+			Log.Information("FileSystemWatcher started");
 			var watchFolder = _configuration.GetValue<string>("WatchFolder");
-			using var watcher = new FileSystemWatcher(watchFolder);
+			_watcher = new FileSystemWatcher(watchFolder);
 
-			watcher.NotifyFilter = NotifyFilters.Attributes
+			_watcher.NotifyFilter = NotifyFilters.Attributes
 								 | NotifyFilters.CreationTime
 								 | NotifyFilters.DirectoryName
 								 | NotifyFilters.FileName
@@ -44,11 +46,10 @@ namespace BL.ADS.CASOPS.WinSvc
 								 | NotifyFilters.Security
 								 | NotifyFilters.Size;
 
-			watcher.Created += OnCreated;
-			watcher.Filter = _configuration.GetValue<string>("FileName");
-			watcher.IncludeSubdirectories = false;
-			watcher.EnableRaisingEvents = true;
-			Log.Information("FileSystemWatcher started");
+			_watcher.Created += OnCreated;
+			_watcher.Filter = _configuration.GetValue<string>("FileName");
+			_watcher.IncludeSubdirectories = false;
+			_watcher.EnableRaisingEvents = true;
 			Console.WriteLine("Press enter to exit.");
 			Console.ReadLine();
 		}
@@ -57,6 +58,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		{
 			try
 			{
+				Log.Information("Starting Processing File");
 				string path = $"{e.FullPath}";
 
 				//This will lock the execution until the file is ready
@@ -66,10 +68,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				string destination;
 
 				var results = File.ReadAllLines(path).ToList();
-			
-				Log.Information("Starting Processing File");
-
-			
+		
 				if (ValidateEtocFileByRow(results))
 				{
 					var rId = await AddRecord("Processing...");
