@@ -15,6 +15,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		private readonly EmailSender _emailSender;
 		private readonly ILogger<ProcessJob> _logger;
 		private readonly CASContext _dbContext;
+		private ProcessJob _pJob;
 
 		public CASOPSService(IConfiguration configuration, EmailSender emailSender,CASContext dbContext)
 		{
@@ -28,9 +29,9 @@ namespace BL.ADS.CASOPS.WinSvc
 		{
 			Log.Information("CASOPS Service: Starting Service");
 
-			ProcessJob pJob = new ProcessJob(_configuration,_emailSender,_logger,_dbContext);
+			_pJob = new ProcessJob(_configuration,_emailSender,_logger,_dbContext);
 
-			pJob.StartFileSystemWatcher();
+			_pJob.StartFileSystemWatcher();
 			
 		}
 		public void Stop()

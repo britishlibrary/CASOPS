@@ -4,11 +4,11 @@ using BL.ADS.CASOPS.WinSvc.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 //test comment by Peter 6
@@ -21,6 +21,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		private readonly CASContext _dbContext;
 		private readonly EmailSender _emailSender;
 		private readonly IConfigurationSection _configuration;
+		private FileSystemWatcher _watcher;
 
 		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender, ILogger<ProcessJob> logger, CASContext dbContext)
 		{
@@ -32,10 +33,11 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		public void StartFileSystemWatcher()
 		{
+			Log.Information("FileSystemWatcher started");
 			var watchFolder = _configuration.GetValue<string>("WatchFolder");
-			using var watcher = new FileSystemWatcher(watchFolder);
+			_watcher = new FileSystemWatcher(watchFolder);
 
-			watcher.NotifyFilter = NotifyFilters.Attributes
+			_watcher.NotifyFilter = NotifyFilters.Attributes
 								 | NotifyFilters.CreationTime
 								 | NotifyFilters.DirectoryName
 								 | NotifyFilters.FileName
@@ -44,44 +46,55 @@ namespace BL.ADS.CASOPS.WinSvc
 								 | NotifyFilters.Security
 								 | NotifyFilters.Size;
 
-			watcher.Created += OnCreated;
-			watcher.Filter = _configuration.GetValue<string>("FileName");
-			watcher.IncludeSubdirectories = false;
-			watcher.EnableRaisingEvents = true;
-
+			_watcher.Created += OnCreated;
+			_watcher.Filter = _configuration.GetValue<string>("FileName");
+			_watcher.IncludeSubdirectories = false;
+			_watcher.EnableRaisingEvents = true;
 			Console.WriteLine("Press enter to exit.");
 			Console.ReadLine();
 		}
 
 		public async void OnCreated(object sender, FileSystemEventArgs e)
 		{
-			string path = $"{e.FullPath}";
-			string destination;
-			var results = File.ReadAllLines(path).ToList();
-			
-			//_logger.LogInformation("Starting Processing");
-
-			try 
+			try
 			{
+				Log.Information("Starting Processing File");
+				string path = $"{e.FullPath}";
+
+				//This will lock the execution until the file is ready
+				//TODO: Add some logic to make it async and cancelable
+				while (!IsFileReady(path)) { }
+
+				string destination;
+
+				var results = File.ReadAllLines(path).ToList();
+		
 				if (ValidateEtocFileByRow(results))
 				{
-					//var rId = await AddRecord("Processing...");
-					//Console.WriteLine("Loading Etoc....");
-					//await LoadEtocFileTable(results);
-					//Console.WriteLine("Updating ImportFile table");
-					//await UpdateRecord(rId);
-					//destination = _configuration.GetValue<string>("ArchiveFolder");
+					var rId = await AddRecord("Processing...");
+					Log.Information("Loading Etoc....");
+					Console.WriteLine("Loading Etoc....");
+					await LoadEtocFileTable(results);
+					Log.Information("Updating ImportFile table");
+					Console.WriteLine("Updating ImportFile table");
+					await UpdateRecord(rId);
+					destination = _configuration.GetValue<string>("ArchiveFolder");
+					Log.Information("Updating MasterList table");
 					Console.WriteLine("Updating MasterList table");
-					await UPdateMasterListTable();
+					//await UPdateMasterListTable();
+					Log.Information("Updated MasterList table");
+					Console.WriteLine("Updated MasterList table");
 					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
 				}
 				else
 				{
 					await AddRecord("Failed");
-					destination = _configuration.GetValue<string>("ErrorFolder"); 
+					destination = _configuration.GetValue<string>("ErrorFolder");
+					Log.Information("File validation failure");
+					Console.WriteLine("File validation failure");
 				}
 
-				//MoveEtocFile(path, destination);
+				MoveEtocFile(path, destination);
 
 				if (e.ChangeType != WatcherChangeTypes.Changed)
 				{
@@ -91,12 +104,11 @@ namespace BL.ADS.CASOPS.WinSvc
 			}
 			catch(Exception ex)
 			{
-				//_logger.LogError(ex, ex.Message);
-
-				_emailSender.SendErrorEmail(ex.Message);
+				Log.Error(ex, ex.InnerException.Message);
+				_emailSender.SendErrorEmail(ex.InnerException.Message);
 			}
-			Console.WriteLine("Completed processing");
-			//_logger.LogInformation("Completed processing ");
+			Console.WriteLine("File processing completed");
+			Log.Information("File processing completed");
 
 		}
 
@@ -121,7 +133,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (numOfCols != line.Split(',').Count())
 				{
 					Console.WriteLine("Missing comma(s) at line {0}", lineCount);
-					//_logger.LogInformation("Missing comma(s) at line {0}", lineCount);
+					Log.Error("Missing comma(s) at line {0}", lineCount);
 					result = false;
 
 					break;
@@ -130,7 +142,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				if (!rgx.IsMatch(line.Split(',')[0]))
 				{
 					Console.WriteLine("incorrect shelfmark format at line {0}", lineCount);
-					//_logger.LogInformation("incorrect shelfmark format at line {0}", lineCount);
+					Log.Error("incorrect shelfmark format at line {0}", lineCount);
 					result = false;
 
 					break;
@@ -141,7 +153,20 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			return result;
 		}
-
+		public bool IsFileReady(string filename)
+		{
+			// If the file can be opened for exclusive access it means that the file
+			// is no longer locked by another process.
+			try
+			{
+				using (FileStream inputStream = File.Open(filename, FileMode.Open, FileAccess.Read, FileShare.None))
+					return inputStream.Length > 0;
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
 		public void MoveEtocFile(string filePath, string dest)
 		{
 			
@@ -200,7 +225,7 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			await _dbContext.SaveChangesAsync();
 
-			//_logger.LogInformation("Updated ImportFile table");
+			Log.Information("Updated ImportFile table");
 
 		}
 
@@ -298,7 +323,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			
 			await _dbContext.SaveChangesAsync();
 
-			//_logger.LogInformation("Updated MasterList table");
+			Log.Information("Updated MasterList table");
 		}
 	}
 }
