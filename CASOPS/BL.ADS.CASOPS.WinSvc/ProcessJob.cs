@@ -81,10 +81,11 @@ namespace BL.ADS.CASOPS.WinSvc
 					destination = _configuration.GetValue<string>("ArchiveFolder");
 					Log.Information("Updating MasterList table");
 					Console.WriteLine("Updating MasterList table");
-					//await UPdateMasterListTable();
+					await UPdateMasterListTable();
 					Log.Information("Updated MasterList table");
 					Console.WriteLine("Updated MasterList table");
-					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
+					//_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
+					Log.Information("CASOPS Service:Email:Master list table has been updated");
 				}
 				else
 				{
@@ -105,7 +106,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			catch(Exception ex)
 			{
 				Log.Error(ex, ex.InnerException.Message);
-				_emailSender.SendErrorEmail(ex.InnerException.Message);
+				//_emailSender.SendErrorEmail(ex.InnerException.Message);
 			}
 			Console.WriteLine("File processing completed");
 			Log.Information("File processing completed");
@@ -237,7 +238,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			await _dbContext.SaveChangesAsync();
 
 			//need to reseed NewEtocFileTable	
-			_dbContext.Database.ExecuteSqlRaw("DBCC CHECKIDENT('New_Etoc_File', RESEED, 0)");
+			//_dbContext.Database.ExecuteSqlRaw("DBCC CHECKIDENT('New_Etoc_File', RESEED, 0)");
 
 			await _dbContext.SaveChangesAsync();
 
