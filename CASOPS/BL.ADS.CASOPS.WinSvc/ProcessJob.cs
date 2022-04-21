@@ -22,6 +22,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		private readonly EmailSender _emailSender;
 		private readonly IConfigurationSection _configuration;
 		private FileSystemWatcher _watcher;
+		private IEnumerable<string> _deletedTitles;
 
 		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender, ILogger<ProcessJob> logger, CASContext dbContext)
 		{
@@ -62,7 +63,6 @@ namespace BL.ADS.CASOPS.WinSvc
 				string path = $"{e.FullPath}";
 
 				//This will lock the execution until the file is ready
-				//TODO: Add some logic to make it async and cancelable
 				while (!IsFileReady(path)) { }
 
 				string destination;
@@ -82,10 +82,8 @@ namespace BL.ADS.CASOPS.WinSvc
 					Log.Information("Updating MasterList table");
 					Console.WriteLine("Updating MasterList table");
 					await UPdateMasterListTable();
-					Log.Information("Updated MasterList table");
-					Console.WriteLine("Updated MasterList table");
-					//_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
-					Log.Information("CASOPS Service:Email:Master list table has been updated");
+					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
+					Log.Information("CASOPS Service:Master list table has been updated");
 				}
 				else
 				{
@@ -97,19 +95,21 @@ namespace BL.ADS.CASOPS.WinSvc
 
 				MoveEtocFile(path, destination);
 
-				if (e.ChangeType != WatcherChangeTypes.Changed)
-				{
-					return;
-				}
-				
+				//if (e.ChangeType != WatcherChangeTypes.Changed)
+				//{
+				//	Console.WriteLine("File processing completed");
+				//	Log.Information("File processing completed");
+
+				//}
+				Console.WriteLine("File processing completed");
+				Log.Information("File processing completed");
 			}
 			catch(Exception ex)
 			{
 				Log.Error(ex, ex.InnerException.Message);
-				//_emailSender.SendErrorEmail(ex.InnerException.Message);
+				_emailSender.SendErrorEmail(ex.InnerException.Message);
 			}
-			Console.WriteLine("File processing completed");
-			Log.Information("File processing completed");
+
 
 		}
 
@@ -208,7 +208,9 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			var neTotal = _dbContext.NewEtocFiles.Select(x => x.Shelfmark).ToList();
 
-			var deletedTitles = neTotal.Except(mlTotal).Count();
+			_deletedTitles = neTotal.Except(mlTotal);
+			
+			var deletedTitles = _deletedTitles.Count(); 
 
 			var newTitles = _dbContext.NewEtocFiles.Where(x=>x.Status=="N").Count();
 
@@ -265,7 +267,7 @@ namespace BL.ADS.CASOPS.WinSvc
 						Title = line.Split(',')[2],
 						Status = status,
 						Copy = line.Split(',')[4],
-						Copies = line.Split(',')[5],
+						Copies = line.Split(',')[3],
 						Freq = line.Split(',')[6],
 						Cty = line.Split(',')[7],
 						Rr = line.Split(',')[8],
@@ -279,52 +281,82 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		private async Task UPdateMasterListTable()
 		{
-			//var idList = new string[] { "0006.300000", "5070.675000", "5069.099100" };
-			//var uResults = _dbContext.NewEtocFiles.Where(f => idList.Contains(f.Shelfmark)).ToList();
-			var uResults = _dbContext.NewEtocFiles.Where(x => x.Status == "U").ToList();
-
-			foreach (var uResult in uResults)
+			try 
 			{
-				var mResult = _dbContext.MasterLists.Where(x => x.Shelfmark == uResult.Shelfmark).Single();
-				mResult.Title = uResult.Title;
-				mResult.Status = "l";
-				mResult.Copy = uResult.Copy;
-				//mResult.Copies = uResult.Copies;
-				mResult.Freq = uResult.Freq;
-				mResult.Cty = uResult.Cty;
-				mResult.Rr = uResult.Rr;
-				mResult.Cs = uResult.Cs;
+				int _copies;
+				//var idList = new string[] { "5071.695700", "5071.557000", "5069.508000","5069.124000","5069.706000" };
+				//var uResults = _dbContext.NewEtocFiles.Where(f => idList.Contains(f.Shelfmark)).ToList();
+				var uResults = _dbContext.NewEtocFiles.Where(x => x.Status == "U").ToList();
 
-				_dbContext.MasterLists.Update(mResult);
-			}
-			await _dbContext.SaveChangesAsync();
+				uResults.Reverse();
 
-
-			var nResults = _dbContext.NewEtocFiles.Where(x => x.Status == "N").ToList();
-			
-			foreach (var nResult in nResults)
-			{
-				var ml = new MasterList
+				foreach (var uResult in uResults)
 				{
-					Shelfmark = nResult.Shelfmark,
-					Issn = nResult.Issn,
-					Title = nResult.Title,
-					Status = "l",
-					Copy = nResult.Copy,
-					Added = DateTime.Now,
-					//ml.Copies = (byte)nResult.Copies;
-					Freq = nResult.Freq,
-					Cty = nResult.Cty,
-					Rr = nResult.Rr,
-					Cs = nResult.Cs
-				};
+					var mResult = _dbContext.MasterLists.Where(x => x.Shelfmark == uResult.Shelfmark).Single();
+					mResult.Title = uResult.Title;
+					mResult.Status = "l";
+					mResult.Copy = uResult.Copy;
+					var isParsable = int.TryParse(uResult.Copies, out _copies);
+					mResult.Copies = isParsable ? (byte?)Convert.ToInt16(uResult.Copies) : null;
+					mResult.Freq = uResult.Freq;
+					mResult.Cty = uResult.Cty;
+					mResult.Rr = uResult.Rr;
+					mResult.Cs = uResult.Cs;
 
-				_dbContext.MasterLists.Add(ml);
+					_dbContext.MasterLists.Update(mResult);
+				}
+
+				await _dbContext.SaveChangesAsync();
+
+
+				var nResults = _dbContext.NewEtocFiles.Where(x => x.Status == "N").ToList();
+
+				foreach (var nResult in nResults)
+				{
+					var isParsable = int.TryParse(nResult.Copies, out _copies);
+					int ncopies = isParsable ? _copies : 0;
+					var ml = new MasterList
+					{
+						Shelfmark = nResult.Shelfmark,
+						Issn = nResult.Issn,
+						Title = nResult.Title,
+						Status = "l",
+						Copy = nResult.Copy,
+						Added = DateTime.Now,
+						Copies = (byte?)ncopies,
+						Freq = nResult.Freq,
+						Cty = nResult.Cty,
+						Rr = nResult.Rr,
+						Cs = nResult.Cs
+					};
+
+					_dbContext.MasterLists.Add(ml);
+				}
+
+				await _dbContext.SaveChangesAsync();
+
+
+				_deletedTitles = new List<string>();
+
+				foreach (var dt in _deletedTitles)
+				{
+					var dResult = _dbContext.MasterLists.Where(x => x.Shelfmark == dt).Single();
+					dResult.Status = "d";
+					dResult.Removed = DateTime.Now;
+					_dbContext.MasterLists.Add(dResult);
+				}
+				await _dbContext.SaveChangesAsync();
+
+				Console.WriteLine("MasterList table Updated");
+
+				Log.Information("MasterList table Updated");
 			}
+			catch(Exception e)
+			{
+				Console.WriteLine(" error {0)", e.Message);
+			}
+		
 			
-			await _dbContext.SaveChangesAsync();
-
-			Log.Information("Updated MasterList table");
 		}
 	}
 }
