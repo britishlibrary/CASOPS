@@ -94,13 +94,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				}
 
 				MoveEtocFile(path, destination);
-
-				//if (e.ChangeType != WatcherChangeTypes.Changed)
-				//{
-				//	Console.WriteLine("File processing completed");
-				//	Log.Information("File processing completed");
-
-				//}
+				
 				Console.WriteLine("File processing completed");
 				Log.Information("File processing completed");
 			}
@@ -242,7 +236,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			//need to reseed NewEtocFileTable	
 			//_dbContext.Database.ExecuteSqlRaw("DBCC CHECKIDENT('New_Etoc_File', RESEED, 0)");
 
-			await _dbContext.SaveChangesAsync();
+			//await _dbContext.SaveChangesAsync();
 
 			var status = "";
 
@@ -284,8 +278,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			try 
 			{
 				int _copies;
-				//var idList = new string[] { "5071.695700", "5071.557000", "5069.508000","5069.124000","5069.706000" };
-				//var uResults = _dbContext.NewEtocFiles.Where(f => idList.Contains(f.Shelfmark)).ToList();
+				
 				var uResults = _dbContext.NewEtocFiles.Where(x => x.Status == "U").ToList();
 
 				uResults.Reverse();
