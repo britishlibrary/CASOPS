@@ -18,12 +18,12 @@ namespace BL.ADS.CASOPS.WebApp.Pages
     public class ExportMasterListModel : PageModel
     {
 		private readonly CASContext _dbContext;
-    private readonly IConfigurationSection _configuration;
+    private readonly IConfiguration _configuration;
 
-    public ExportMasterListModel(CASContext context)
+    public ExportMasterListModel(CASContext context, IConfiguration configuration)
     {
         _dbContext = context;
-        //_configuration = configuration;
+        _configuration = configuration.GetSection("CASOPSService");
     }
 
     public List<ExportFile> ExportFile { get; set; }
@@ -69,9 +69,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
     private async Task GenerateMasterList()
     {
-      //var blMasterList = _configuration.GetValue<string>("ArchiveFolder");
-      var blMasterList = @"C:\CASOPSArchive\Export\blMaster.txt";
-
+      var blMasterList = _configuration.GetValue<string>("blMasterList");
+     
       CsvContext cc = new CsvContext();
 
       CsvFileDescription outputFileDescription = new CsvFileDescription
@@ -129,7 +128,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         "If you have any problems with these files in this transmission then please",
         "contact +44 1937 546127 or +44 1937 546464"
        };
-      using StreamWriter file = new(@"C:\CASOPSArchive\Export\BLMASTER.hdr");
+      using StreamWriter file = new(_configuration.GetValue<string>("blMasterhdr"));
 
       foreach (string line in lines)
       {

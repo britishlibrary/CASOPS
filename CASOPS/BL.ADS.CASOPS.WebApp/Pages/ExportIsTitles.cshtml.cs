@@ -2,22 +2,25 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
 using LINQtoCSV;
+using Microsoft.Extensions.Configuration;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
-    public class ExportIsTitlesModel : PageModel
+	public class ExportIsTitlesModel : PageModel
     {
-        private readonly BL.ADS.CASOPS.Data2.CASContext _dbContext;
+        private readonly CASContext _dbContext;
 
-        public ExportIsTitlesModel(BL.ADS.CASOPS.Data2.CASContext context)
+        private readonly IConfiguration _configuration;
+
+        public ExportIsTitlesModel(CASContext context, IConfiguration configuration)
         {
             _dbContext = context;
+            _configuration = configuration.GetSection("CASOPSService");
         }
 
         public IList<ExportFile> ExportFile { get;set; }
@@ -61,9 +64,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
         public async Task GenerateIsTitles()
         {
-          //var isTitles = _configuration.GetValue<string>("ArchiveFolder");
-          var isTitles = @"C:\CASOPSArchive\Export\IsTitles.txt";
-
+          var isTitles = _configuration.GetValue<string>("isTitles");
+         
           CsvContext cc = new CsvContext();
 
           CsvFileDescription outputFileDescription = new CsvFileDescription

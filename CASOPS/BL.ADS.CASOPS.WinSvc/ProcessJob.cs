@@ -208,8 +208,8 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			var neTotal = _dbContext.NewEtocFiles.Select(x => x.Shelfmark).ToList();
 
-			_deletedTitles = neTotal.Except(mlTotal);
-			
+			_deletedTitles = mlTotal.Except(neTotal);
+
 			var deletedTitles = _deletedTitles.Count(); 
 
 			var newTitles = _dbContext.NewEtocFiles.Where(x=>x.Status=="N").Count();
@@ -335,15 +335,12 @@ namespace BL.ADS.CASOPS.WinSvc
 
 				await _dbContext.SaveChangesAsync();
 
-
-				_deletedTitles = new List<string>();
-
 				foreach (var dt in _deletedTitles)
 				{
 					var dResult = _dbContext.MasterLists.Where(x => x.Shelfmark == dt).Single();
 					dResult.Status = "d";
 					dResult.Removed = DateTime.Now;
-					_dbContext.MasterLists.Add(dResult);
+					_dbContext.MasterLists.Update(dResult);
 				}
 				await _dbContext.SaveChangesAsync();
 
