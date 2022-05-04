@@ -32,7 +32,7 @@ steps:
   inputs:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
     ArtifactName: 'drop'
-    publishLocation: FilePath
+    publishLocation: 'Container'
 
 - task: VSTest@2
   inputs:
