@@ -24,7 +24,7 @@ jobs:
 
       - name: Build with dotnet
         # working-directory: src\CASOPS
-        run: dotnet build \CASOPS.sln --configuration Release
+        run: dotnet build \CASOPS\CASOPS.sln --configuration Release
 
       - name: dotnet publish
         run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
