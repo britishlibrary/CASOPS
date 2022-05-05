@@ -53,5 +53,5 @@ jobs:
         with:
           app-name: 'CasopsWebApp'
           slot-name: 'Production'
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_3185850FC3E34CFFA86E3FD27DCBE7C3 }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_9C16DAD8BBB14AAC9544C6D556A5D238 }}
           package: .
