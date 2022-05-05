@@ -23,7 +23,7 @@ jobs:
           include-prerelease: true
 
       - name: Build with dotnet
-        working-directory: src/CASOPS/
+        working-directory: src\CASOPS
         run: dotnet build --configuration Release
 
       - name: dotnet publish
