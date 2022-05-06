@@ -8,6 +8,7 @@ using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
 using LINQtoCSV;
 using Microsoft.Extensions.Configuration;
+using Serilog;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
@@ -32,6 +33,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
         public async Task OnPostAsync()
         {
+          Log.Information("Starting IsTitles Export");
+
           await GenerateIsTitles();
 
           ExportFile = await _dbContext.ExportFiles.ToListAsync();
@@ -58,7 +61,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           }
           catch (Exception ex)
           {
-            _ = ex.Message;
+            Log.Error(ex, ex.InnerException.Message);
           }
         }
 
@@ -94,7 +97,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           }
           catch (Exception e)
           {
-            var err = e.Message;
+            Log.Error(e, e.InnerException.Message);
             await UpdateExportFile("Failed");
           }
         }

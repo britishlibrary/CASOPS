@@ -11,6 +11,7 @@ using System.Linq;
 using System;
 using LINQtoCSV;
 using System.IO;
+using Serilog;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
@@ -35,6 +36,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
     public async Task OnPostAsync()
     {
+      Log.Information("Starting MasterList Export");
       await GenerateMasterList();
       
       ExportFile = await _dbContext.ExportFiles.ToListAsync();
@@ -61,7 +63,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
       }
       catch(Exception ex)
 			{
-				_ = ex.Message;
+        Log.Error(ex, ex.InnerException.Message);
+    
 			}
 			
 
@@ -108,7 +111,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
       }
       catch(Exception e)
 			{
-        var err = e.Message;
+        Log.Error(e, e.InnerException.Message);
         await UpdateExportFile("Failed");
 			}
     }
