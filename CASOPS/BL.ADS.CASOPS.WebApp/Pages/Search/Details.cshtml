@@ -1,0 +1,127 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.Search.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>MasterList</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Issn)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Issn)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Title)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Title)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Publisher)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Publisher)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Status)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Status)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Added)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Added)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Removed)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Removed)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Ddc)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Ddc)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Sc)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Sc)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Lc)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Lc)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Clax)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Clax)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Copy)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Copy)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Copies)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Copies)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Lban)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Lban)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Adonis)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Adonis)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Freq)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Freq)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Cty)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Cty)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Rr)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Rr)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MasterList.Cs)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MasterList.Cs)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.MasterList.Shelfmark">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>
