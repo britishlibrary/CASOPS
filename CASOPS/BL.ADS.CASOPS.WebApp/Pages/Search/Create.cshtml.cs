@@ -12,9 +12,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
     public class CreateModel : PageModel
     {
-        private readonly BL.ADS.CASOPS.Data2.CASContext _context;
+        private readonly CASContext _context;
 
-        public CreateModel(BL.ADS.CASOPS.Data2.CASContext context)
+        public CreateModel(CASContext context)
         {
             _context = context;
         }
@@ -36,6 +36,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             }
 
             _context.MasterLists.Add(MasterList);
+
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");

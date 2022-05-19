@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -10,11 +7,11 @@ using BL.ADS.CASOPS.Domain2;
 
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
-    public class DeleteModel : PageModel
+	public class DeleteModel : PageModel
     {
-        private readonly BL.ADS.CASOPS.Data2.CASContext _context;
+        private readonly CASContext _context;
 
-        public DeleteModel(BL.ADS.CASOPS.Data2.CASContext context)
+        public DeleteModel(CASContext context)
         {
             _context = context;
         }

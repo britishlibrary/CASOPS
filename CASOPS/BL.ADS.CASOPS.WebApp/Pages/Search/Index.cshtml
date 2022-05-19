@@ -5,18 +5,17 @@
 	ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+<h1>Search</h1>
 
-<p>
-	<a asp-page="Create">Create New</a>
-</p>
+
 @using (Html.BeginForm())
 {
 	<p>
-		Find by ShelfMark: @Html.TextBox("SearchString")
+		Find by ShelfMark/Title: @Html.TextBox("SearchString")
 		<input type="submit" value="Search" />
 	</p>
 }
+<br />
 <table class="table">
 	<thead>
 		<tr>
@@ -29,55 +28,6 @@
 			<th>
 				@Html.DisplayNameFor(model => model.MasterList[0].Title)
 			</th>
-			@*<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Publisher)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Status)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Added)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Removed)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Ddc)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Sc)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Lc)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Clax)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Copy)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Copies)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Lban)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Adonis)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Freq)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Cty)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Rr)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.MasterList[0].Cs)
-				</th>*@
-			<th></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -93,54 +43,6 @@
 				<td>
 					@Html.DisplayFor(modelItem => item.Title)
 				</td>
-				@*<td>
-						@Html.DisplayFor(modelItem => item.Publisher)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Status)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Added)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Removed)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Ddc)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Sc)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Lc)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Clax)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Copy)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Copies)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Lban)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Adonis)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Freq)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Cty)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Rr)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Cs)
-					</td>*@
 				<td>
 					<a asp-page="./Edit" asp-route-id="@item.Shelfmark">Edit</a> |
 					<a asp-page="./Details" asp-route-id="@item.Shelfmark">Details</a> |

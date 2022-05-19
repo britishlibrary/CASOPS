@@ -39,15 +39,20 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             if (Regex.IsMatch(SearchString, @"^\d{4}(\.\d{6})"))
             {
               MasterList = await _context.MasterLists.Where(x => x.Shelfmark == SearchString)
-                                                     .ToListAsync();
+                                                   .ToListAsync();
             }
             else
             {
               MasterList = await _context.MasterLists.Where(x => x.Title.Contains(SearchString))
                                                       .ToListAsync();
             }
+            return Page();
           }
-          return Page();
+          else
+          {
+            return RedirectToPage("/Search/NotFound");
+          }
+          
         }
   }
 }

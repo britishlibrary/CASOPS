@@ -13,9 +13,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
     public class EditModel : PageModel
     {
-        private readonly BL.ADS.CASOPS.Data2.CASContext _context;
+        private readonly CASContext _context;
 
-        public EditModel(BL.ADS.CASOPS.Data2.CASContext context)
+        public EditModel(CASContext context)
         {
             _context = context;
         }

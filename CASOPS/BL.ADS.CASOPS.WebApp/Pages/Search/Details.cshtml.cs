@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -10,11 +7,11 @@ using BL.ADS.CASOPS.Domain2;
 
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
-    public class DetailsModel : PageModel
+	public class DetailsModel : PageModel
     {
-        private readonly BL.ADS.CASOPS.Data2.CASContext _context;
+        private readonly CASContext _context;
 
-        public DetailsModel(BL.ADS.CASOPS.Data2.CASContext context)
+        public DetailsModel(CASContext context)
         {
             _context = context;
         }
