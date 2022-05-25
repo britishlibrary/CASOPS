@@ -61,10 +61,10 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           }
           catch (Exception ex)
           {
-            Log.Error(ex, ex.InnerException.Message);
+            Log.Error(ex, ex.Message);
           }
         }
-
+     
         public async Task GenerateIsTitles()
         {
           var isTitles = _configuration.GetValue<string>("isTitles");
@@ -79,25 +79,26 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
           try
           {
-            var results = _dbContext.MasterLists.Where(s => s.Status == "l").ToList()
-                         .Select(x => new
-                         {
-                           x.Shelfmark,
-                           x.Issn,
-                           x.Title,
-                           x.Ddc,
-                           x.Sc,
-                           x.Lc
-                          });
+
+				    var results = _dbContext.MasterLists.Where(s => s.Status == "l").ToList()
+										 .Select(x => new
+										 {
+											 x.Shelfmark,
+											 x.Issn,
+											 x.Title,
+											 x.Ddc,
+											 x.Sc,
+											 x.Lc
+										 });
 
 
-            cc.Write(results, isTitles, outputFileDescription);
+				    cc.Write(results, isTitles, outputFileDescription);
 
             await UpdateExportFile("Completed");
           }
           catch (Exception e)
           {
-            Log.Error(e, e.InnerException.Message);
+            Log.Error(e, e.Message);
             await UpdateExportFile("Failed");
           }
         }

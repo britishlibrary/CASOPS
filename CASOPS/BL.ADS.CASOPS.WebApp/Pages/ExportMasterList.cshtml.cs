@@ -63,7 +63,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
       }
       catch(Exception ex)
 			{
-        Log.Error(ex, ex.InnerException.Message);
+        Log.Error(ex, ex.Message);
     
 			}
 			
@@ -111,7 +111,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
       }
       catch(Exception e)
 			{
-        Log.Error(e, e.InnerException.Message);
+        Log.Error(e, e.Message);
         await UpdateExportFile("Failed");
 			}
     }

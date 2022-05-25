@@ -26,9 +26,7 @@ namespace BL.ADS.CASOPS.WebApp
           Log.Logger = new LoggerConfiguration()
                 .ReadFrom.Configuration(config)
                 .CreateLogger();
-
-
-			    try 
+          try 
           {
 
             Log.Information("Starting web app");
