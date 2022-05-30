@@ -2,7 +2,7 @@
 @model BL.ADS.CASOPS.WebApp.Pages.Search.EditModel
 
 @{
-    ViewData["Title"] = "Edit";
+	ViewData["Title"] = "Edit";
 }
 
 <h1>Edit</h1>
@@ -10,111 +10,112 @@
 <h4>MasterList</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
-        <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="MasterList.Shelfmark" />
-            <div class="form-group">
-                <label asp-for="MasterList.Issn" class="control-label"></label>
-                <input asp-for="MasterList.Issn" class="form-control" />
-                <span asp-validation-for="MasterList.Issn" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Title" class="control-label"></label>
-                <input asp-for="MasterList.Title" class="form-control" />
-                <span asp-validation-for="MasterList.Title" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Publisher" class="control-label"></label>
-                <input asp-for="MasterList.Publisher" class="form-control" />
-                <span asp-validation-for="MasterList.Publisher" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Status" class="control-label"></label>
-                <input asp-for="MasterList.Status" class="form-control" />
-                <span asp-validation-for="MasterList.Status" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Added" class="control-label"></label>
-                <input asp-for="MasterList.Added" class="form-control" />
-                <span asp-validation-for="MasterList.Added" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Removed" class="control-label"></label>
-                <input asp-for="MasterList.Removed" class="form-control" />
-                <span asp-validation-for="MasterList.Removed" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Ddc" class="control-label"></label>
-                <input asp-for="MasterList.Ddc" class="form-control" />
-                <span asp-validation-for="MasterList.Ddc" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Sc" class="control-label"></label>
-                <input asp-for="MasterList.Sc" class="form-control" />
-                <span asp-validation-for="MasterList.Sc" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Lc" class="control-label"></label>
-                <input asp-for="MasterList.Lc" class="form-control" />
-                <span asp-validation-for="MasterList.Lc" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Clax" class="control-label"></label>
-                <input asp-for="MasterList.Clax" class="form-control" />
-                <span asp-validation-for="MasterList.Clax" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Copy" class="control-label"></label>
-                <input asp-for="MasterList.Copy" class="form-control" />
-                <span asp-validation-for="MasterList.Copy" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Copies" class="control-label"></label>
-                <input asp-for="MasterList.Copies" class="form-control" />
-                <span asp-validation-for="MasterList.Copies" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Lban" class="control-label"></label>
-                <input asp-for="MasterList.Lban" class="form-control" />
-                <span asp-validation-for="MasterList.Lban" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Adonis" class="control-label"></label>
-                <input asp-for="MasterList.Adonis" class="form-control" />
-                <span asp-validation-for="MasterList.Adonis" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Freq" class="control-label"></label>
-                <input asp-for="MasterList.Freq" class="form-control" />
-                <span asp-validation-for="MasterList.Freq" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Cty" class="control-label"></label>
-                <input asp-for="MasterList.Cty" class="form-control" />
-                <span asp-validation-for="MasterList.Cty" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Rr" class="control-label"></label>
-                <input asp-for="MasterList.Rr" class="form-control" />
-                <span asp-validation-for="MasterList.Rr" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MasterList.Cs" class="control-label"></label>
-                <input asp-for="MasterList.Cs" class="form-control" />
-                <span asp-validation-for="MasterList.Cs" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+	<div class="col-md-4">
+		<form method="post">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<input type="hidden" asp-for="MasterList.Shelfmark" />
+			<div class="form-group">
+				<label asp-for="MasterList.Issn" class="control-label"></label>
+				<input asp-for="MasterList.Issn" class="form-control" />
+				<span asp-validation-for="MasterList.Issn" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Title" class="control-label"></label>
+				<input asp-for="MasterList.Title" class="form-control" />
+				<span asp-validation-for="MasterList.Title" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Publisher" class="control-label"></label>
+				<input asp-for="MasterList.Publisher" class="form-control" />
+				<span asp-validation-for="MasterList.Publisher" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Status" class="control-label"></label>
+				<input asp-for="MasterList.Status" class="form-control" />
+				<span asp-validation-for="MasterList.Status" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Added" class="control-label"></label>
+				<input asp-for="MasterList.Added" class="form-control" />
+				<span asp-validation-for="MasterList.Added" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Removed" class="control-label"></label>
+				<input asp-for="MasterList.Removed" class="form-control" />
+				<span asp-validation-for="MasterList.Removed" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Ddc" class="control-label"></label>
+				<input asp-for="MasterList.Ddc" class="form-control" />
+				<span asp-validation-for="MasterList.Ddc" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Sc" class="control-label"></label>
+				<input asp-for="MasterList.Sc" class="form-control" />
+				<span asp-validation-for="MasterList.Sc" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Lc" class="control-label"></label>
+				<input asp-for="MasterList.Lc" class="form-control" />
+				<span asp-validation-for="MasterList.Lc" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Clax" class="control-label"></label>
+				<input asp-for="MasterList.Clax" class="form-control" />
+				<span asp-validation-for="MasterList.Clax" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Copy" class="control-label"></label>
+				<input asp-for="MasterList.Copy" class="form-control" />
+				<span asp-validation-for="MasterList.Copy" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Copies" class="control-label"></label>
+				<input asp-for="MasterList.Copies" class="form-control" />
+				<span asp-validation-for="MasterList.Copies" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Lban" class="control-label"></label>
+				<input asp-for="MasterList.Lban" class="form-control" />
+				<span asp-validation-for="MasterList.Lban" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Adonis" class="control-label"></label>
+				<input asp-for="MasterList.Adonis" class="form-control" />
+				<span asp-validation-for="MasterList.Adonis" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Freq" class="control-label"></label>
+				<input asp-for="MasterList.Freq" class="form-control" />
+				<span asp-validation-for="MasterList.Freq" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Cty" class="control-label"></label>
+				<input asp-for="MasterList.Cty" class="form-control" />
+				<span asp-validation-for="MasterList.Cty" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Rr" class="control-label"></label>
+				<input asp-for="MasterList.Rr" class="form-control" />
+				<span asp-validation-for="MasterList.Rr" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MasterList.Cs" class="control-label"></label>
+				<input asp-for="MasterList.Cs" class="form-control" />
+				<span asp-validation-for="MasterList.Cs" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<input type="submit" value="Save" class="btn btn-primary" />
+			</div>
+		</form>
+	</div>
 </div>
 
 <div>
-    <a asp-page="./Index">Back to List</a>
+	<a asp-page="/Search/USearch" asp-route-Id="@EditModel.ShelfmarkId">Back</a>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+	@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+

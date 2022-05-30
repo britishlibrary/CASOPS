@@ -40,19 +40,20 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
               MasterList = await _context.MasterLists.Where(x => x.Shelfmark == SearchString)
                                                    .ToListAsync();
+					    if (MasterList.Count == 0)
+                { return RedirectToPage("/Search/NotFound"); }
             }
-            //else
-            //{
-            //  MasterList = await _context.MasterLists.Where(x => x.Title.Contains(SearchString))
-            //                                          .ToListAsync();
-            //}
+            else
+            {
+              return RedirectToPage("/Search/NotFound");
+            }
+        
             return Page();
-          }
-          else
-          {
-            return RedirectToPage("/Search/NotFound");
-          }
-          
+           }
+           else
+           {
+              return RedirectToPage("/Search/NotFound");
+           }
         }
   }
 }

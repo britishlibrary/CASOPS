@@ -21,10 +21,14 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         }
 
         [BindProperty]
+        public static string ShelfmarkId { get; set; }
+
+        [BindProperty]
         public MasterList MasterList { get; set; }
 
         public async Task<IActionResult> OnGetAsync(string id)
         {
+            ShelfmarkId = id;
             if (id == null)
             {
                 return NotFound();
@@ -47,9 +51,14 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-
-            _context.Attach(MasterList).State = EntityState.Modified;
-
+            if(MasterList.Freq != "")
+            {
+              _context.Attach(MasterList).State = EntityState.Modified;
+            }
+			      else {
+                    ;//need some code to deal with MasterList.Freq = " "
+            }
+  
             try
             {
                 await _context.SaveChangesAsync();
@@ -66,7 +75,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 }
             }
 
-            return RedirectToPage("./Index");
+            return Redirect("./USearch/?Id="+ MasterList.Shelfmark);
         }
 
         private bool MasterListExists(string id)

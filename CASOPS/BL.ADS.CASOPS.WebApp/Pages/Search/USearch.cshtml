@@ -1,0 +1,55 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.Search.SearchModel
+
+@{
+	ViewData["Title"] = "Search";
+}
+
+<h1>Search</h1>
+
+
+@using (Html.BeginForm())
+{
+	<p>
+		Find by ShelfMark : @Html.TextBox("SearchString")
+		<input type="submit" value="Search" />
+	</p>
+}
+<br />
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.MasterList[0].Shelfmark)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.MasterList[0].Issn)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.MasterList[0].Title)
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model.MasterList)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.Shelfmark)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Issn)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Title)
+				</td>
+				<td>
+					<a asp-page="./Edit" asp-route-id="@item.Shelfmark">Edit</a> |
+					<a asp-page="./Details" asp-route-id="@item.Shelfmark">Details</a> |
+					<a asp-page="./Delete" asp-route-id="@item.Shelfmark">Delete</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+

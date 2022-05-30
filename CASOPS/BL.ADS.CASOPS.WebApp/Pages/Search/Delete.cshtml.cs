@@ -19,8 +19,13 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         [BindProperty]
         public MasterList MasterList { get; set; }
 
+        [BindProperty]
+        public static string ShelfmarkId { get; set; }
+
         public async Task<IActionResult> OnGetAsync(string id)
         {
+            ShelfmarkId = id;
+
             if (id == null)
             {
                 return NotFound();
