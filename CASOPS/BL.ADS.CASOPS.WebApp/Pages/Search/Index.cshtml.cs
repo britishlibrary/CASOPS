@@ -24,7 +24,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 
         public async Task OnGetAsync()
         {
-            MasterList = await _context.MasterLists.Take(27).ToListAsync();
+            MasterList = await _context.MasterLists.Where(r => r.Status == "l").OrderByDescending(n => n.Added)
+                                                                               .Take(10)
+                                                                               .ToListAsync();
         }
 
         public async Task<IActionResult> OnPostAsync(string SearchString)
@@ -41,7 +43,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
               MasterList = await _context.MasterLists.Where(x => x.Shelfmark == SearchString)
                                                    .ToListAsync();
 					    if (MasterList.Count == 0)
-                { return RedirectToPage("/Search/NotFound"); }
+              { return RedirectToPage("/Search/NotFound"); }
             }
             else
             {
