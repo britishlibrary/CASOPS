@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
 
+
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
     public class EditModel : PageModel
@@ -26,6 +27,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         [BindProperty]
         public MasterList MasterList { get; set; }
 
+        
         public async Task<IActionResult> OnGetAsync(string id)
         {
             ShelfmarkId = id;
@@ -51,13 +53,14 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-            if(MasterList.Freq != "")
-            {
+         //   if(MasterList.Freq != null)
+         //   {
               _context.Attach(MasterList).State = EntityState.Modified;
-            }
-			      else {
-                    ;//need some code to deal with MasterList.Freq = " "
-            }
+         //   }
+			      //else {
+         //           ;//need some code to deal with MasterList.Freq = " "
+         //     _context.Entry(MasterList).Property(u => u.Freq).IsModified = false;
+         //   }
   
             try
             {
