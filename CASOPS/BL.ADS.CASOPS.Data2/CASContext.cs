@@ -139,7 +139,6 @@ namespace BL.ADS.CASOPS.Data2
             .HasColumnName("DDC");
 
         entity.Property(e => e.Freq)
-            .IsRequired()
             .HasMaxLength(1)
             .IsUnicode(false)
             .HasColumnName("FREQ")
