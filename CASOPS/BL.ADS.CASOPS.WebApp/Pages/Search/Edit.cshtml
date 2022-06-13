@@ -22,6 +22,7 @@
 			<div class="form-group">
 				<label asp-for="MasterList.Title" class="control-label"></label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Title" class="form-control" />
+				<a asp-page="/ChangeTitle" asp-route-Id="@EditModel.ShelfmarkId">Change Title</a>
 				<span asp-validation-for="MasterList.Title" class="text-danger"></span>
 			</div>
 			<div class="form-group">
