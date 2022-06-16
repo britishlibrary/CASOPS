@@ -7,27 +7,27 @@
 
 <h1>Create New Title</h1>
 
-<hr />
 <div class="row">
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="MasterList.Shelfmark" class="control-label"></label>
-                <input asp-for="MasterList.Shelfmark" class="form-control" />
-                <span asp-validation-for="MasterList.Shelfmark" class="text-danger"></span>
+                <input asp-for="MasterList.Shelfmark" name ="Shelfmark" class="form-control" />
+								<span asp-validation-for="MasterList.Shelfmark" class="text-danger">@ViewData["Msg"] </span>
             </div>
-            <div class="form-group">
+
+						<div class="form-group">
                 <label asp-for="MasterList.Issn" class="control-label"></label>
-                <input asp-for="MasterList.Issn" class="form-control" />
+                <input asp-for="MasterList.Issn" name ="Issn"class="form-control" />
                 <span asp-validation-for="MasterList.Issn" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="MasterList.Title" class="control-label"></label>
-                <input asp-for="MasterList.Title" class="form-control" />
+                <input asp-for="MasterList.Title" name ="Title" class="form-control" />
                 <span asp-validation-for="MasterList.Title" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            @*<div class="form-group">
                 <label asp-for="MasterList.Publisher" class="control-label"></label>
                 <input asp-for="MasterList.Publisher" class="form-control" />
                 <span asp-validation-for="MasterList.Publisher" class="text-danger"></span>
@@ -91,7 +91,7 @@
                 <label asp-for="MasterList.Cs" class="control-label"></label>
                 <input asp-for="MasterList.Cs" class="form-control" />
                 <span asp-validation-for="MasterList.Cs" class="text-danger"></span>
-            </div>
+            </div>*@
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>

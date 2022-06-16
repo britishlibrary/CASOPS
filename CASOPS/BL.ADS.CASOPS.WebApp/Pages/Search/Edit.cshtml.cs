@@ -53,15 +53,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-         //   if(MasterList.Freq != null)
-         //   {
-              _context.Attach(MasterList).State = EntityState.Modified;
-         //   }
-			      //else {
-         //           ;//need some code to deal with MasterList.Freq = " "
-         //     _context.Entry(MasterList).Property(u => u.Freq).IsModified = false;
-         //   }
-  
+         
+            _context.Attach(MasterList).State = EntityState.Modified;
+           
             try
             {
                 await _context.SaveChangesAsync();

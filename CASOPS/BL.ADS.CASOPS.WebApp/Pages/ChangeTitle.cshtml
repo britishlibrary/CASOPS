@@ -10,11 +10,11 @@
 	<div class="col-md-4">
 		<form method="post">
 			<table>
-				<tr >
+				<tr>
 					<td>
 						<div class="form-group">
 							<label asp-for="MasterList.Shelfmark" class="control-label"></label>
-							<input readonly="readonly" disabled="disabled" asp-for="MasterList.Shelfmark" name="CompanyName" class="form-control" />
+							<input readonly="readonly" disabled="disabled" asp-for="MasterList.Shelfmark" class="form-control" />
 							<span asp-validation-for="MasterList.Shelfmark" class="text-danger"></span>
 						</div>
 						<div class="form-group">
@@ -32,40 +32,52 @@
 					<td>
 						<div class="form-group">
 							<label asp-for="TitleChange.NewShelfmark" class="control-label"></label>
-							<input asp-for="TitleChange.NewShelfmark"  class="form-control" />
+							<input type="text" name="NewShelfmark" class="form-control" />
 							<span asp-validation-for="TitleChange.NewShelfmark" class="text-danger"></span>
 						</div>
 						<div class="form-group">
 							<label asp-for="TitleChange.NewIssn" class="control-label"></label>
-							<input asp-for="TitleChange.NewIssn" class="form-control" />
+							<input type="text" name="NewIssn" class="form-control" />
 							<span asp-validation-for="TitleChange.NewIssn" class="text-danger"></span>
 						</div>
 						<div class="form-group">
 							<label asp-for="TitleChange.NewTitle" class="control-label"></label>
-							<input asp-for="TitleChange.NewTitle" class="form-control" />
+							<input type="text" name="NewTitle" class="form-control" />
 							@*<textarea class="form-control" id="TitleChange.NewTitle" rows="3"></textarea>*@
 							<span asp-validation-for="TitleChange.NewTitle" class="text-danger"></span>
 						</div>
 					</td>
 				</tr>
 			</table>
-			
 			<div class="form-group">
 				<label asp-for="TitleChange.LastIssue" class="control-label"></label>
-				<input asp-for="TitleChange.LastIssue" class="form-control" />
+				<input type="text" name ="LastIssue"class="form-control" />
 				<span asp-validation-for="TitleChange.LastIssue" class="text-danger"></span>
 			</div>
 			<div class="form-group">
 				<label asp-for="TitleChange.Reason" class="control-label"></label>
-				<input asp-for="TitleChange.Reason" class="form-control" />
+				<input type="text" name="Reason" class="form-control" />
 				<span asp-validation-for="TitleChange.Reason" class="text-danger"></span>
 			</div>
-			<div class="form-group">
-				<label asp-for="TitleChange.Dateofchange" class="control-label"></label>
-				<input asp-for="TitleChange.Dateofchange" class="form-control" />
-				<span asp-validation-for="TitleChange.Dateofchange" class="text-danger"></span>
-			</div>
-			<div class="form-group">
+		  <div class="form-group">
+				<table>
+					<tr>
+						<td>
+							<div class="form-group">
+								<label  class="control-label">To</label>
+								<input type="date" name="DateofChange" class="form-control" />
+								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger"></span>
+							</div>
+						</td>
+						<td>
+							<div class="form-group">
+								<label  class="control-label">From</label>
+								<input type="date" name="DateofChange" class="form-control" />
+								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger"></span>
+							</div>
+						</td>
+					</tr>
+				</table>
 				<table>
 					<tr>
 						<td><input type="submit" value="Produce File" class="btn btn-primary" asp-page-handler="ProduceFile" /></td>

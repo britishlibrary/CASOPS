@@ -1,3 +1,5 @@
+using System;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
@@ -34,39 +36,70 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 			    }
 
           MasterList = await _context.MasterLists.FirstOrDefaultAsync(m=>m.Shelfmark == id);
-          //TitleChange.OldShelfmark = mList.Shelfmark;
-          //TitleChange.OldIssn = mList.Issn;
-          //TitleChange.OldTitle = mList.Title;
-
-
-          //if (TitleChange == null)
-          //{
-          //  return NotFound();
-          //}
+       
           return Page();
         }
 
-        public async Task<IActionResult> OnPostAsync()
-        {
-         
-          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-          string CompanyName = Request.Form["CompanyName"];
-          return Page();
-        }
         public async Task<IActionResult> OnPostProduceFileAsync()
         {
 
           MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-          string CompanyName = Request.Form["CompanyName"];
+          var emailAddress = Request.Form["LastIssue"];
           return Page();
         }
+
         public async Task<IActionResult> OnPostAddChangeAsync()
         {
+          if (Regex.IsMatch(Request.Form["NewShelfmark"], @"^\d{4}(\.\d{6})"))
+          {
+            if (await _context.MasterLists.AnyAsync(m => m.Shelfmark == Request.Form["NewShelfmark"].ToString()))
+				    {
+              //new shelfmark already in use.
+				    }
+				    else
+				    {
+					    try 
+              {
+                MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
 
-          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-          
+                var titleChange = new TitleChange()
+                {
+                  OldShelfmark = MasterList.Shelfmark,
+                  OldIssn = MasterList.Issn,
+                  OldTitle = MasterList.Title,
+                  Dateofchange = System.DateTime.Now,
+                  NewShelfmark = Request.Form["NewShelfmark"],
+                  NewIssn = Request.Form["NewIssn"],
+                  NewTitle = Request.Form["NewTitle"],
+                  LastIssue = Request.Form["LastIssue"],
+                  Reason = Request.Form["Reason"]
+                };
+                await _context.TitleChanges.AddAsync(titleChange);
+
+                await _context.SaveChangesAsync();
+
+                var title = new MasterList()
+                {
+                  Shelfmark = Request.Form["NewShelfmark"],
+                  Issn = Request.Form["NewIssn"],
+                  Title = Request.Form["NewTitle"],
+                  Added = System.DateTime.Now,
+                  Status = "l"
+                };
+                await _context.MasterLists.AddAsync(title);
+
+                await _context.SaveChangesAsync();
+              }
+              catch(Exception ex)
+              { 
+                
+              }
+            }
+
+			    }
           return Page();
         }
+
         public async Task<IActionResult> OnPostViewHistoryAsync()
         {
 
