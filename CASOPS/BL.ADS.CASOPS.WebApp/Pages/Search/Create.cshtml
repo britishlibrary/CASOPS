@@ -14,13 +14,13 @@
             <div class="form-group">
                 <label asp-for="MasterList.Shelfmark" class="control-label"></label>
                 <input asp-for="MasterList.Shelfmark" name ="Shelfmark" class="form-control" />
-								<span asp-validation-for="MasterList.Shelfmark" class="text-danger">@ViewData["Msg"] </span>
+								<span asp-validation-for="MasterList.Shelfmark" class="text-danger">@ViewData["ShMsg"]</span>
             </div>
 
 						<div class="form-group">
                 <label asp-for="MasterList.Issn" class="control-label"></label>
                 <input asp-for="MasterList.Issn" name ="Issn"class="form-control" />
-                <span asp-validation-for="MasterList.Issn" class="text-danger"></span>
+								<span asp-validation-for="MasterList.Issn" class="text-danger">@ViewData["IsMsg"]</span>
             </div>
             <div class="form-group">
                 <label asp-for="MasterList.Title" class="control-label"></label>

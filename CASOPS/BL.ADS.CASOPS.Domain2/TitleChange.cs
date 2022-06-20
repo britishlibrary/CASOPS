@@ -7,6 +7,7 @@ namespace BL.ADS.CASOPS.Domain2
 {
     public partial class TitleChange
     {
+        public long Id { get; set; }
         public string OldShelfmark { get; set; }
         public string OldIssn { get; set; }
         public string NewShelfmark { get; set; }

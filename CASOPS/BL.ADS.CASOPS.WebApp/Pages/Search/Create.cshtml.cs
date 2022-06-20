@@ -14,7 +14,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         private readonly CASContext _context;
 
         [ViewData]
-        public string Msg { get; set; }
+        public string ShMsg { get; set; }
+        [ViewData]
+        public string IsMsg { get; set; }
 
         public CreateModel(CASContext context)
         {
@@ -38,14 +40,19 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-
+            if (!string.IsNullOrEmpty(Request.Form["Issn"].ToString()) &&
+               !Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\d{4}(\-\d{4})"))
+            {
+              IsMsg = "Please enter a valid Issn";
+              return Page();
+            }
             if (!string.IsNullOrEmpty(Request.Form["Shelfmark"].ToString()))
             {
                 if (Regex.IsMatch(Request.Form["Shelfmark"].ToString(), @"^\d{4}(\.\d{6})"))
                 {
                     if (await _context.MasterLists.AnyAsync(m => m.Shelfmark == Request.Form["Shelfmark"].ToString()))
                     {
-                      Msg = "Shelfmark already in use.";
+                      ShMsg = "Shelfmark already in use.";
                       return Page();
                     }
                     else
@@ -64,16 +71,18 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 }
                 else
                 {
-                  Msg = "Please enter a valid Shelfmark";
+                  ShMsg = "Please enter a valid Shelfmark";
                   return Page();
                 }
             }
             else
             {
-              Msg = "Please enter a Shelfmark";
+              ShMsg = "Please enter a Shelfmark";
               return Page();
             }
 
+           
+			      
             return RedirectToPage("./Index");
                  
         }

@@ -247,9 +247,9 @@ namespace BL.ADS.CASOPS.Data2
 
       modelBuilder.Entity<TitleChange>(entity =>
       {
-        entity.HasNoKey();
-
         entity.ToTable("Title_Changes", "dbo");
+
+        entity.Property(e => e.Id).HasColumnName("ID");
 
         entity.Property(e => e.Dateofchange)
             .HasColumnType("datetime")
