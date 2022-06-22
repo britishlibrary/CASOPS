@@ -43,7 +43,6 @@
 						<div class="form-group">
 							<label asp-for="TitleChange.NewTitle" class="control-label"></label>
 							<input type="text" name="NewTitle" class="form-control" />
-							@*<textarea class="form-control" id="TitleChange.NewTitle" rows="3"></textarea>*@
 							<span asp-validation-for="TitleChange.NewTitle" class="text-danger"></span>
 						</div>
 					</td>
@@ -65,15 +64,15 @@
 						<td>
 							<div class="form-group">
 								<label  class="control-label">To</label>
-								<input type="date" name="DateofChange" class="form-control" />
-								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger"></span>
+								<input type="date" name="StartDate" class="form-control" />
+								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger">@ViewData["DateMsg"]</span>
 							</div>
 						</td>
 						<td>
 							<div class="form-group">
 								<label  class="control-label">From</label>
-								<input type="date" name="DateofChange" class="form-control" />
-								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger"></span>
+								<input type="date" name="EndDate" class="form-control" />
+								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger">@ViewData["DateMsg"]</span>
 							</div>
 						</td>
 					</tr>

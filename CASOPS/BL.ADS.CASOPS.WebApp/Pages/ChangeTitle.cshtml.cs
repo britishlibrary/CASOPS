@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using BL.ADS.CASOPS.Data2;
@@ -6,21 +9,27 @@ using BL.ADS.CASOPS.Domain2;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
     public class ChangeTitleModel : PageModel
     {
         private readonly CASContext _context;
+        private readonly IConfiguration _configuration;
+        public ChangeTitleModel(CASContext context, IConfiguration configuration)
+        {
+          _context = context;
+          _configuration = configuration.GetSection("CASOPSService");
+        }
         [ViewData]
         public string Msg { get; set; }
         [ViewData]
         public string Pad { get; set; }
+        [ViewData]
+        public string DateMsg { get; set; }
 
-        public ChangeTitleModel(CASContext context)
-        {
-          _context = context;
-        }
+        
         [BindProperty]
         public static string ShelfmarkId { get; set; }
 
@@ -46,8 +55,20 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
         public async Task<IActionResult> OnPostProduceFileAsync()
         {
-
-          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+      
+          DateTime dtStart = DateTime.MinValue;
+          DateTime dtEnd = DateTime.MinValue;
+          bool parsedSDate = DateTime.TryParse(Request.Form["StartDate"].ToString(), out dtStart);
+          bool parsedEDate = DateTime.TryParse(Request.Form["EndDate"].ToString(), out dtEnd);
+          if (!parsedSDate | !parsedEDate)
+          {
+            DateMsg = "Please select a date.";
+            return Page();
+          }
+                
+          var results = await _context.TitleChanges.Where(x => x.Dateofchange >= dtStart & x.Dateofchange <= dtEnd)
+                                             .ToListAsync();
+          GenerateChangeFile(results);
           return Page();
         }
 
@@ -122,5 +143,38 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           
           return Page();
         }
-  }
+
+        private  void  GenerateChangeFile(List<TitleChange> results)
+        {
+
+          using (StreamWriter w = new StreamWriter(@"C:\CASOPSArchive\Export\Change.txt"))
+          
+          foreach (var result in results)
+          {
+            Write(result,w);
+          }
+        }
+
+        private  void Write(TitleChange tc, TextWriter w)
+		    {
+           
+            w.WriteLine("  ");
+            w.WriteLine($"     Previous ISSN:{tc.OldIssn}");
+            w.WriteLine($"          New ISSN:{tc.NewIssn}");
+            w.WriteLine($"Previous Shelfmark:{tc.OldShelfmark}");
+            w.WriteLine($"     New Shelfmark:{tc.NewShelfmark}");
+            w.WriteLine("  ");
+            w.WriteLine($"    Previous Title:");
+            w.WriteLine($"{tc.OldTitle}");
+            w.WriteLine("  ");
+            w.WriteLine($"         New Title:");
+            w.WriteLine($"{tc.NewTitle}");
+            w.WriteLine("  ");
+            w.WriteLine($"Last Issue Received:{tc.LastIssue}");
+            w.WriteLine("  ");
+            w.WriteLine($"  Reason for change:");
+            w.WriteLine($"{tc.Reason}");
+            w.WriteLine("-------------------------------");
+        }
+    }
 }
