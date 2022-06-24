@@ -25,7 +25,6 @@
 						<div class="form-group">
 							<label asp-for="MasterList.Title" class="control-label"></label>
 							<input readonly="readonly" disabled="disabled" asp-for="MasterList.Title" class="form-control" />
-							@*<textarea class="form-control" id="MasterList.Title" rows="3"></textarea>*@
 							<span asp-validation-for="MasterList.Title" class="text-danger"></span>
 						</div>
 					</td>
@@ -49,43 +48,27 @@
 				</tr>
 			</table>
 			<div class="form-group">
-				<label asp-for="TitleChange.LastIssue" class="control-label"></label>
+				<label asp-for="TitleChange.LastIssue" class="control-label">Issue Comment</label>
 				<input type="text" name ="LastIssue"class="form-control" />
 				<span asp-validation-for="TitleChange.LastIssue" class="text-danger"></span>
 			</div>
 			<div class="form-group">
 				<label asp-for="TitleChange.Reason" class="control-label"></label>
-				<input type="text" name="Reason" class="form-control" />
+				<select id="Role" name="Reason" class="form-control">
+					<option value=""></option>
+					<option value="CHANGE OF TITLE- CONTINUED AS">CHANGE OF TITLE- CONTINUED AS</option>
+					<option value="NEW TITLE ADDED TO MASTER FILE">NEW TITLE ADDED TO MASTER FILE</option>
+					<option value="CANCELLED- CEASED PUBLICATION">CANCELLED- CEASED PUBLICATION</option>
+				</select>
 				<span asp-validation-for="TitleChange.Reason" class="text-danger"></span>
 			</div>
-		  <div class="form-group">
-				<table>
+		  <table>
 					<tr>
-						<td>
-							<div class="form-group">
-								<label  class="control-label">To</label>
-								<input type="date" name="StartDate" class="form-control" />
-								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger">@ViewData["DateMsg"]</span>
-							</div>
-						</td>
-						<td>
-							<div class="form-group">
-								<label  class="control-label">From</label>
-								<input type="date" name="EndDate" class="form-control" />
-								<span asp-validation-for="TitleChange.Dateofchange" class="text-danger">@ViewData["DateMsg"]</span>
-							</div>
-						</td>
-					</tr>
-				</table>
-				<table>
-					<tr>
-						<td><input type="submit" value="Produce File" class="btn btn-primary" asp-page-handler="ProduceFile" /></td>
 						<td><input type="submit" value="Add Change" class="btn btn-primary" asp-page-handler="AddChange" /></td>
-						<td><input type="submit" value="View History" class="btn btn-primary" asp-page-handler="ViewHistory" /></td>
 						<td><a asp-page="/Search/Edit" asp-route-Id="@ChangeTitleModel.ShelfmarkId">Back</a></td>
 					</tr>
 				</table>
-			</div>
-		</form>
+			
+	</form>
 	</div>
 </div>

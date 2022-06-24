@@ -53,32 +53,13 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           return Page();
         }
 
-        public async Task<IActionResult> OnPostProduceFileAsync()
-        {
-      
-          DateTime dtStart = DateTime.MinValue;
-          DateTime dtEnd = DateTime.MinValue;
-          bool parsedSDate = DateTime.TryParse(Request.Form["StartDate"].ToString(), out dtStart);
-          bool parsedEDate = DateTime.TryParse(Request.Form["EndDate"].ToString(), out dtEnd);
-          if (!parsedSDate | !parsedEDate)
-          {
-            DateMsg = "Please select a date.";
-            return Page();
-          }
-                
-          var results = await _context.TitleChanges.Where(x => x.Dateofchange >= dtStart & x.Dateofchange <= dtEnd)
-                                             .ToListAsync();
-          GenerateChangeFile(results);
-          return Page();
-        }
-
         public async Task<IActionResult> OnPostAddChangeAsync()
         {
         if (Regex.IsMatch(Request.Form["NewShelfmark"], @"^\d{4}(\.\d{6})"))
         {
           if (await _context.MasterLists.AnyAsync(m => m.Shelfmark == Request.Form["NewShelfmark"].ToString()))
           {
-            Msg = "Shelfmark must be unique.";
+            Msg = "Id must be unique.";
             Pad ="...";
             return Page();
           }
@@ -134,47 +115,6 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           return Page();
         }
           return Page();
-        }
-
-        public async Task<IActionResult> OnPostViewHistoryAsync()
-        {
-
-          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-          
-          return Page();
-        }
-
-        private  void  GenerateChangeFile(List<TitleChange> results)
-        {
-
-          using (StreamWriter w = new StreamWriter(@"C:\CASOPSArchive\Export\Change.txt"))
-          
-          foreach (var result in results)
-          {
-            Write(result,w);
-          }
-        }
-
-        private  void Write(TitleChange tc, TextWriter w)
-		    {
-           
-            w.WriteLine("  ");
-            w.WriteLine($"     Previous ISSN:{tc.OldIssn}");
-            w.WriteLine($"          New ISSN:{tc.NewIssn}");
-            w.WriteLine($"Previous Shelfmark:{tc.OldShelfmark}");
-            w.WriteLine($"     New Shelfmark:{tc.NewShelfmark}");
-            w.WriteLine("  ");
-            w.WriteLine($"    Previous Title:");
-            w.WriteLine($"{tc.OldTitle}");
-            w.WriteLine("  ");
-            w.WriteLine($"         New Title:");
-            w.WriteLine($"{tc.NewTitle}");
-            w.WriteLine("  ");
-            w.WriteLine($"Last Issue Received:{tc.LastIssue}");
-            w.WriteLine("  ");
-            w.WriteLine($"  Reason for change:");
-            w.WriteLine($"{tc.Reason}");
-            w.WriteLine("-------------------------------");
         }
     }
 }

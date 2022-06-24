@@ -1,0 +1,35 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.ExportChangeFileModel
+
+@{
+	ViewData["Title"] = "ExportChangeFile";
+}
+
+<h1>Export Change File</h1>
+<br />
+<br />
+
+<form method="post">
+	<div class="form-group">
+		<table>
+			<tr>
+				<td>
+					<div class="form-group">
+						<label class="control-label">From</label>
+						<input type="date" name="StartDate" class="form-control" />
+						<span asp-validation-for="TitleChange.Dateofchange" class="text-danger">@ViewData["DateMsg"]</span>
+					</div>
+				</td>
+				<td>
+					<div class="form-group">
+						<label class="control-label">To</label>
+						<input type="date" name="EndDate" class="form-control" />
+						<span asp-validation-for="TitleChange.Dateofchange" class="text-danger">@ViewData["DateMsg"]</span>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<input type="submit" value="Produce File" class="btn btn-primary" asp-page-handler="ProduceFile" />
+		<span asp-validation-for="TitleChange.LastIssue" class="text-info">@ViewData["OKMsg"]</span>
+	</div>
+</form>
