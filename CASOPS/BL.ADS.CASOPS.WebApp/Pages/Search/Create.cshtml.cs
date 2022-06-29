@@ -13,7 +13,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
     public class CreateModel : PageModel
     {
         private readonly CASContext _context;
-        private readonly IConfigurationSection _configuration;
+        //private readonly IConfigurationSection _configuration;
 
         [ViewData]
         public string ShMsg { get; set; }
