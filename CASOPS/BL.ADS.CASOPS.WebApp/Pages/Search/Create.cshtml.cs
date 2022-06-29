@@ -6,12 +6,14 @@ using BL.ADS.CASOPS.Domain2;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.Configuration;
 
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
     public class CreateModel : PageModel
     {
         private readonly CASContext _context;
+        private readonly IConfigurationSection _configuration;
 
         [ViewData]
         public string ShMsg { get; set; }
@@ -21,6 +23,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         public CreateModel(CASContext context)
         {
             _context = context;
+          
         }
 
         [BindProperty]
@@ -36,19 +39,21 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD
         public async Task<IActionResult> OnPostAsync()
         {
+
             if (!ModelState.IsValid)
             {
                 return Page();
             }
+            
             if (!string.IsNullOrEmpty(Request.Form["Issn"].ToString()) &&
-               !Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\d{4}(\-\d{4})"))
+               !Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\d{4}(\-\d{4})\b"))
             {
               IsMsg = "Please enter a valid Issn";
               return Page();
             }
             if (!string.IsNullOrEmpty(Request.Form["Shelfmark"].ToString()))
             {
-                if (Regex.IsMatch(Request.Form["Shelfmark"].ToString(), @"^\d{4}(\.\d{6})"))
+                if (Regex.IsMatch(Request.Form["Shelfmark"].ToString(), @"^\d{4}(\.\d{6})\b"))
                 {
                     if (await _context.MasterLists.AnyAsync(m => m.Shelfmark == Request.Form["Shelfmark"].ToString()))
                     {

@@ -23,6 +23,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		private readonly IConfigurationSection _configuration;
 		private FileSystemWatcher _watcher;
 		private IEnumerable<string> _deletedTitles;
+		public  string errMsg;
 
 		public ProcessJob(IConfigurationSection configuration, EmailSender emailSender, ILogger<ProcessJob> logger, CASContext dbContext)
 		{
@@ -71,7 +72,7 @@ namespace BL.ADS.CASOPS.WinSvc
 		
 				if (ValidateEtocFileByRow(results))
 				{
-					var rId = await AddRecord("Processing...");
+					var rId = await AddRecord("Processing...","");
 					Log.Information("Loading Etoc....");
 					Console.WriteLine("Loading Etoc....");
 					await LoadEtocFileTable(results);
@@ -87,7 +88,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				}
 				else
 				{
-					await AddRecord("Failed");
+					await AddRecord("Failed",errMsg);
 					destination = _configuration.GetValue<string>("ErrorFolder");
 					Log.Information("File validation failure");
 					Console.WriteLine("File validation failure");
@@ -115,6 +116,8 @@ namespace BL.ADS.CASOPS.WinSvc
 	
 		bool ValidateEtocFileByRow(List<string> lines)
 		{
+			
+
 			var rgx = new Regex(@"^\d{10}$");
 
 			var numOfCols = lines[0].Split(',').Count();
@@ -127,8 +130,9 @@ namespace BL.ADS.CASOPS.WinSvc
 			{
 				if (numOfCols != line.Split(',').Count())
 				{
-					Console.WriteLine("Missing comma(s) at line {0}", lineCount);
-					Log.Error("Missing comma(s) at line {0}", lineCount);
+					Console.WriteLine("Incorrect number of commas on line {0}", lineCount);
+					Log.Error("Incorrect number of commas on line {0}", lineCount);
+					errMsg = "Incorrect number of commas on line " + lineCount.ToString();
 					result = false;
 
 					break;
@@ -136,8 +140,9 @@ namespace BL.ADS.CASOPS.WinSvc
 
 				if (!rgx.IsMatch(line.Split(',')[0]))
 				{
-					Console.WriteLine("incorrect shelfmark format at line {0}", lineCount);
-					Log.Error("incorrect shelfmark format at line {0}", lineCount);
+					Console.WriteLine("Incorrect shelfmark format at line {0}", lineCount);
+					Log.Error("Incorrect shelfmark format at line {0}", lineCount);
+					errMsg = "Incorrect shelfmark format at line "+ lineCount.ToString();
 					result = false;
 
 					break;
@@ -175,14 +180,15 @@ namespace BL.ADS.CASOPS.WinSvc
 
 		}
 
-		private  async Task<int> AddRecord(string status)
+		private  async Task<int> AddRecord(string status,string msg)
 		{
 			var dt = DateTime.Now;
 
 			var newRecord = new ImportFile()
 			{
 				Status = status,
-				ImportDate = dt
+				ImportDate = dt,
+				ErrorMsg = msg
 			};
 
 			 _dbContext.ImportFiles.Add(newRecord);
