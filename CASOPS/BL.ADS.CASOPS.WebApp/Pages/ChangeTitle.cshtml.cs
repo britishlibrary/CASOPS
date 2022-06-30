@@ -61,6 +61,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           {
             Msg = "Id must be unique.";
             Pad ="...";
+            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
             return Page();
           }
           else
@@ -112,6 +113,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         {
           Msg = "Please enter a Shelfmark";
           Pad = "...";
+          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
           return Page();
         }
           return Page();
