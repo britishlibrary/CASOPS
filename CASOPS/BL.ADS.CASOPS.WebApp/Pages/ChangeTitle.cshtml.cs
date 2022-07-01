@@ -116,7 +116,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
           return Page();
         }
-          return Page();
+          return Redirect("./Search/"); 
         }
     }
 }

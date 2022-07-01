@@ -1,0 +1,40 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.Search.DdcSearchModel
+
+@{
+    ViewData["Title"] = "DdcSearch";
+}
+
+<h1>Shelfmarks with no Ddc</h1>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MasterList[0].Shelfmark)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MasterList[0].Title)
+            </th>
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.MasterList) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Shelfmark)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+           
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Shelfmark">Add DDC</a> 
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

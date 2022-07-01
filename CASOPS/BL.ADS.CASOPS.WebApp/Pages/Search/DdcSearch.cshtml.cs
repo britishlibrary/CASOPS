@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using BL.ADS.CASOPS.Data2;
+using BL.ADS.CASOPS.Domain2;
+
+namespace BL.ADS.CASOPS.WebApp.Pages.Search
+{
+    public class DdcSearchModel : PageModel
+    {
+        private readonly BL.ADS.CASOPS.Data2.CASContext _context;
+
+        public DdcSearchModel(BL.ADS.CASOPS.Data2.CASContext context)
+        {
+            _context = context;
+        }
+
+        public IList<MasterList> MasterList { get;set; }
+
+        public async Task OnGetAsync()
+        {
+            MasterList = await _context.MasterLists.Where(x => x.Ddc == null)
+                                                   .OrderBy(n => n.Shelfmark)
+                                                   .ToListAsync();
+        }
+    }
+}
