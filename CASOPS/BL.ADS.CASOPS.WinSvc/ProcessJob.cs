@@ -349,7 +349,8 @@ namespace BL.ADS.CASOPS.WinSvc
 			}
 			catch(Exception e)
 			{
-				Console.WriteLine(" error {0)", e.Message);
+				Console.WriteLine(" error - {0)", e.Message);
+				Log.Error(" error - {0)", e.Message);
 			}
 		
 			
