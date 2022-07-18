@@ -1,0 +1,41 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.Search.AddCodesModel
+
+@{
+    ViewData["Title"] = "AddCodes";
+}
+
+<h1>Add Codes</h1>
+
+<h3>Shelfmark @AddCodesModel.ShelfmarkId</h3>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MasterList.Shelfmark" />
+            <div class="form-group">
+                <label asp-for="MasterList.Ddc" class="control-label"></label>
+                <input asp-for="MasterList.Ddc" name="Ddc" class="form-control" />
+								<span asp-validation-for="MasterList.Ddc" class="text-danger">@ViewData["DdcMsg"]</span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MasterList.Sc" class="control-label"></label>
+                <input asp-for="MasterList.Sc" name="Sc" class="form-control" />
+								<span asp-validation-for="MasterList.Sc" class="text-danger">@ViewData["ScMsg"]</span>
+            </div>
+          
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

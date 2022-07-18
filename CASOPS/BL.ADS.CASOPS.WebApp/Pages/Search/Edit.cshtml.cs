@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
-
+using System.Text.RegularExpressions;
 
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
@@ -31,6 +31,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         public async Task<IActionResult> OnGetAsync(string id)
         {
             ShelfmarkId = id;
+
             if (id == null)
             {
                 return NotFound();
@@ -53,7 +54,46 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-         
+            //if (!Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\d{4}\-\d{4}\b") & (Request.Form["Issn"].ToString()!=null))
+            //{
+            //  //IssnMsg = "Incorrect Dewey decimal code format";
+            //  return Page();
+            //}
+            //if (!Regex.IsMatch(Request.Form["Publisher"].ToString(), @"^\w+"))
+            //{
+            //  //PubMsg = "Incorrect Publisher format";
+            //  return Page();
+            //}
+            //if (!Regex.IsMatch(Request.Form["Ddc"].ToString(), @"^\d{3}(\.)"))
+            //{
+            //  //DdcMsg = "Incorrect Dewey decimal code format";
+            //  return Page();
+            //}
+            //if (!Regex.IsMatch(Request.Form["Sc"].ToString(), @"^\w+"))
+            //{
+            //  //ScMsg = "Incorrect Subject code format";
+            //  return Page();
+            //}
+            //if (!Regex.IsMatch(Request.Form["Copies"].ToString(), @"^\d{1,3}\b"))
+            //{
+            //  //CopyMsg = "Incorrect Copies format";
+            //  return Page();
+            //}
+            //if (!Regex.IsMatch(Request.Form["Freq"].ToString(), @"^\w+"))
+            //{
+            //  //FreqMsg = "Incorrect Freq format";
+            //  return Page();
+            //}
+            //if (!Regex.IsMatch(Request.Form["Cty"].ToString(), @"^\d{1,3}\b"))
+            //{
+            //  //CtyMsg = "Incorrect Cty format";
+            //  return Page();
+            //}
+            //if (!Regex.IsMatch(Request.Form["Status"].ToString(), @"^\d{1}\b"))
+            //{
+            //  //StatusMsg = "Incorrect Status format";
+            //  return Page();
+            //}
             _context.Attach(MasterList).State = EntityState.Modified;
            
             try
