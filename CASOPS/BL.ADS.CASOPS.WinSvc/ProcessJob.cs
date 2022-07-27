@@ -117,6 +117,9 @@ namespace BL.ADS.CASOPS.WinSvc
 		bool ValidateEtocFileByRow(List<string> lines)
 		{
 			
+			var rowCount = lines.Count;
+
+			var MinNumOfRows = _configuration.GetValue<int>("MinNumOfRows");
 
 			var rgx = new Regex(@"^\d{10}$");
 
@@ -126,30 +129,42 @@ namespace BL.ADS.CASOPS.WinSvc
 
 			var lineCount = 1;
 
-			foreach (string line in lines)
+			if (rowCount < MinNumOfRows)
 			{
-				if (numOfCols != line.Split(',').Count())
-				{
-					Console.WriteLine("Incorrect number of commas on line {0}", lineCount);
-					Log.Error("Incorrect number of commas on line {0}", lineCount);
-					errMsg = "Incorrect number of commas on line " + lineCount.ToString();
-					result = false;
-
-					break;
-				}
-
-				if (!rgx.IsMatch(line.Split(',')[0]))
-				{
-					Console.WriteLine("Incorrect shelfmark format at line {0}", lineCount);
-					Log.Error("Incorrect shelfmark format at line {0}", lineCount);
-					errMsg = "Incorrect shelfmark format at line "+ lineCount.ToString();
-					result = false;
-
-					break;
-				}
-
-				lineCount++;
+				Console.WriteLine("Etoc file has less than {0} rows", MinNumOfRows);
+				Log.Error("Etoc file has less than {0} rows", MinNumOfRows);
+				errMsg = "Etoc file has  less than " + MinNumOfRows.ToString() + " rows";
+				result = false;
 			}
+			else
+			{
+					foreach (string line in lines)
+					{
+						if (numOfCols != line.Split(',').Count())
+						{
+							Console.WriteLine("Incorrect number of commas on line {0}", lineCount);
+							Log.Error("Incorrect number of commas on line {0}", lineCount);
+							errMsg = "Incorrect number of commas on line " + lineCount.ToString();
+							result = false;
+
+							break;
+						}
+
+						if (!rgx.IsMatch(line.Split(',')[0]))
+						{
+							Console.WriteLine("Incorrect shelfmark format at line {0}", lineCount);
+							Log.Error("Incorrect shelfmark format at line {0}", lineCount);
+							errMsg = "Incorrect shelfmark format at line "+ lineCount.ToString();
+							result = false;
+
+							break;
+						}
+
+						lineCount++;
+					}
+			}
+
+
 
 			return result;
 		}
