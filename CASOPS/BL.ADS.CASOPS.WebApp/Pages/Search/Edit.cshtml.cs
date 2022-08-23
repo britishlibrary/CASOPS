@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
@@ -12,7 +10,7 @@ using System.Text.RegularExpressions;
 
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
-    public class EditModel : PageModel
+	public class EditModel : PageModel
     {
         private readonly CASContext _context;
 
@@ -20,6 +18,16 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         {
             _context = context;
         }
+        [ViewData]
+        public string IssnMsg { get; set; }
+        [ViewData]
+        public string CtyMsg { get; set; }
+        [ViewData]
+        public string FreqMsg { get; set; }
+        [ViewData]
+        public string PubMsg { get; set; }
+        [ViewData]
+        public string CopiesMsg { get; set; }
 
         [BindProperty]
         public static string ShelfmarkId { get; set; }
@@ -27,7 +35,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         [BindProperty]
         public MasterList MasterList { get; set; }
 
-        
+         
         public async Task<IActionResult> OnGetAsync(string id)
         {
             ShelfmarkId = id;
@@ -54,51 +62,52 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-            //if (!Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\d{4}\-\d{4}\b") & (Request.Form["Issn"].ToString()!=null))
-            //{
-            //  //IssnMsg = "Incorrect Dewey decimal code format";
-            //  return Page();
-            //}
-            //if (!Regex.IsMatch(Request.Form["Publisher"].ToString(), @"^\w+"))
-            //{
-            //  //PubMsg = "Incorrect Publisher format";
-            //  return Page();
-            //}
-            //if (!Regex.IsMatch(Request.Form["Ddc"].ToString(), @"^\d{3}(\.)"))
-            //{
-            //  //DdcMsg = "Incorrect Dewey decimal code format";
-            //  return Page();
-            //}
-            //if (!Regex.IsMatch(Request.Form["Sc"].ToString(), @"^\w+"))
-            //{
-            //  //ScMsg = "Incorrect Subject code format";
-            //  return Page();
-            //}
-            //if (!Regex.IsMatch(Request.Form["Copies"].ToString(), @"^\d{1,3}\b"))
-            //{
-            //  //CopyMsg = "Incorrect Copies format";
-            //  return Page();
-            //}
-            //if (!Regex.IsMatch(Request.Form["Freq"].ToString(), @"^\w+"))
-            //{
-            //  //FreqMsg = "Incorrect Freq format";
-            //  return Page();
-            //}
-            //if (!Regex.IsMatch(Request.Form["Cty"].ToString(), @"^\d{1,3}\b"))
-            //{
-            //  //CtyMsg = "Incorrect Cty format";
-            //  return Page();
-            //}
-            //if (!Regex.IsMatch(Request.Form["Status"].ToString(), @"^\d{1}\b"))
-            //{
-            //  //StatusMsg = "Incorrect Status format";
-            //  return Page();
-            //}
-            _context.Attach(MasterList).State = EntityState.Modified;
-           
-            try
+                 
+			      if (!Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\d{4}\-"))
+			      {
+				      IssnMsg = "Incorrect Dewey decimal code format";
+				      return Page();
+			      }
+			    
+            //if (!Regex.IsMatch(Request.Form["Publisher"].ToString().Trim(), @"^\w+"))
+			      //{
+				     // PubMsg = "Incorrect Publisher format";
+				     // return Page();
+			      //}
+      			
+			      if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
+			      {
+				      CopiesMsg = "Incorrect Copies format";
+				      return Page();
+			      }
+    
+			      if (!Regex.IsMatch(Request.Form["Freq"].ToString().Trim(), @"^\w+"))
+			      {
+				      FreqMsg = "Incorrect Freq format";
+				      return Page();
+			      }
+  			
+			      if (!Regex.IsMatch(Request.Form["Cty"].ToString().Trim(), @"^\d{1,3}\b"))
+			      {
+				      CtyMsg = "Incorrect Cty format";
+				      return Page();
+			      }
+			    
+			          //if (!Regex.IsMatch(Request.Form["Status"].ToString(), @"^\d{1}\b"))
+			          //{
+			          //	//StatusMsg = "Incorrect Status format";
+			          //	return Page();
+			          //}
+			      try
             {
-                await _context.SaveChangesAsync();
+              MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+              MasterList.Issn = Request.Form["Issn"].ToString();
+              //MasterList.Publisher = Request.Form["Publisher"].ToString().Trim();
+              MasterList.Copies = Convert.ToByte(Request.Form["Copies"].ToString().Trim());
+              MasterList.Freq = Request.Form["Freq"].ToString().Trim();
+              MasterList.Cty = Request.Form["Cty"].ToString().Trim();
+              _context.Update(MasterList);
+              await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {

@@ -16,8 +16,8 @@
 			<input type="hidden" asp-for="MasterList.Shelfmark" />
 			<div class="form-group">
 				<label asp-for="MasterList.Issn" class="control-label"></label>
-				<input asp-for="MasterList.Issn" class="form-control" />
-				<span asp-validation-for="MasterList.Issn" class="text-danger"></span>
+				<input asp-for="MasterList.Issn" name ="Issn" class="form-control" />
+				<span asp-validation-for="MasterList.Issn" class="text-danger">@ViewData["IssnMsg"]</span>
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Title" class="control-label"></label>
@@ -28,7 +28,7 @@
 			<div class="form-group">
 				<label asp-for="MasterList.Publisher" class="control-label"></label>
 				<input asp-for="MasterList.Publisher" class="form-control" />
-				<span asp-validation-for="MasterList.Publisher" class="text-danger"></span>
+				<span asp-validation-for="MasterList.Publisher" class="text-danger">@ViewData["PubMsg"]</span>
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Status" class="control-label"></label>
@@ -47,12 +47,12 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Ddc" class="control-label"></label>
-				<input asp-for="MasterList.Ddc" class="form-control" />
+				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Ddc" class="form-control" />
 				<span asp-validation-for="MasterList.Ddc" class="text-danger"></span>
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Sc" class="control-label"></label>
-				<input asp-for="MasterList.Sc" class="form-control" />
+				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Sc" class="form-control" />
 				<span asp-validation-for="MasterList.Sc" class="text-danger"></span>
 			</div>
 			<div class="form-group">
@@ -72,8 +72,8 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Copies" class="control-label"></label>
-				<input asp-for="MasterList.Copies" class="form-control" />
-				<span asp-validation-for="MasterList.Copies" class="text-danger"></span>
+				<input asp-for="MasterList.Copies" name ="Copies" class="form-control" />
+				<span asp-validation-for="MasterList.Copies" class="text-danger">@ViewData["CopiesMsg"]</span>
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Lban" class="control-label"></label>
@@ -87,13 +87,13 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Freq" class="control-label"></label>
-				<input asp-for="MasterList.Freq" class="form-control" />
-				<span asp-validation-for="MasterList.Freq" class="text-danger"></span>
+				<input asp-for="MasterList.Freq" name ="Freq" class="form-control" />
+				<span asp-validation-for="MasterList.Freq" class="text-danger">@ViewData["FreqMsg"]</span>
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Cty" class="control-label"></label>
-				<input asp-for="MasterList.Cty" class="form-control" />
-				<span asp-validation-for="MasterList.Cty" class="text-danger"></span>
+				<input asp-for="MasterList.Cty" name ="Cty" class="form-control" />
+				<span asp-validation-for="MasterList.Cty" class="text-danger">@ViewData["CtyMsg"]</span>
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Rr" class="control-label"></label>
