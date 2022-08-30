@@ -39,6 +39,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         public async Task<IActionResult> OnGetAsync(string id)
         {
             ShelfmarkId = id;
+            
 
             if (id == null)
             {
@@ -58,6 +59,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         // For more details, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            bool isfalse = false;
+            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+
             if (!ModelState.IsValid)
             {
                 return Page();
@@ -66,41 +70,49 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 			      if (!Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\d{4}\-"))
 			      {
 				      IssnMsg = "Incorrect Dewey decimal code format";
-				      return Page();
+              isfalse = true;
+              //return Page();
 			      }
 			    
             //if (!Regex.IsMatch(Request.Form["Publisher"].ToString().Trim(), @"^\w+"))
 			      //{
 				     // PubMsg = "Incorrect Publisher format";
-				     // return Page();
+				     
 			      //}
       			
 			      if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
 			      {
 				      CopiesMsg = "Incorrect Copies format";
-				      return Page();
+              isfalse = true;
+        
 			      }
     
-			      if (!Regex.IsMatch(Request.Form["Freq"].ToString().Trim(), @"^\w+"))
+			      if (!Regex.IsMatch(Request.Form["Freq"].ToString().Trim(), @"^\w\b"))
 			      {
 				      FreqMsg = "Incorrect Freq format";
-				      return Page();
+              isfalse = true;
+        
 			      }
-  			
-			      if (!Regex.IsMatch(Request.Form["Cty"].ToString().Trim(), @"^\d{1,3}\b"))
-			      {
-				      CtyMsg = "Incorrect Cty format";
-				      return Page();
-			      }
+
+            if (!Regex.IsMatch(Request.Form["Cty"].ToString().Trim(), @"^\d{1,3}\b"))
+            {
+              CtyMsg = "Incorrect Cty format";
+              isfalse = true;
+        
+            }
 			    
 			          //if (!Regex.IsMatch(Request.Form["Status"].ToString(), @"^\d{1}\b"))
 			          //{
 			          //	//StatusMsg = "Incorrect Status format";
 			          //	return Page();
 			          //}
+             if(isfalse)
+			       {
+                return Page();
+             }
 			      try
             {
-              MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+              
               MasterList.Issn = Request.Form["Issn"].ToString();
               //MasterList.Publisher = Request.Form["Publisher"].ToString().Trim();
               MasterList.Copies = Convert.ToByte(Request.Form["Copies"].ToString().Trim());
