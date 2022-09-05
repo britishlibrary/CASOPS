@@ -300,7 +300,12 @@ namespace BL.ADS.CASOPS.WinSvc
 			{
 				int _copies;
 				
-				var uResults = _dbContext.NewEtocFiles.Where(x => x.Status == "U").ToList();
+				var uResults = _dbContext.NewEtocFiles
+					.Where(x => x.Status == "U")
+					.ToList()
+					.GroupBy(x => x.Shelfmark)
+					.Select(g => g.First())
+					.ToList();
 
 				uResults.Reverse();
 
@@ -323,7 +328,12 @@ namespace BL.ADS.CASOPS.WinSvc
 				await _dbContext.SaveChangesAsync();
 
 
-				var nResults = _dbContext.NewEtocFiles.Where(x => x.Status == "N").ToList();
+				var nResults = _dbContext.NewEtocFiles
+					.Where(x => x.Status == "N")
+					.ToList()
+					.GroupBy(x => x.Shelfmark)
+					.Select(g => g.First())
+					.ToList();
 
 				foreach (var nResult in nResults)
 				{
