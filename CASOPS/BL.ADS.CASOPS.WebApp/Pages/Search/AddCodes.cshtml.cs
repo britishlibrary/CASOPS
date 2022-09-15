@@ -29,16 +29,19 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         [BindProperty]
         public static string ShelfmarkId { get; set; }
     
-        public async Task<IActionResult> OnGetAsync(string id)
+        public async Task<IActionResult> OnGetAsync(string id, string Ddc)
         {
             ShelfmarkId = id;
-
             if (id == null)
             {
                 return NotFound();
             }
-
             MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == id);
+            MasterList.Ddc = Ddc;
+            string simpleddc = Ddc.Substring(0, 3);
+
+            Codes myCode = await _context.Codes.FirstOrDefaultAsync(m => m.Ddc == simpleddc);
+            MasterList.Sc = myCode.Sc;
 
             if (MasterList == null)
             {
@@ -90,7 +93,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 }
             }
 
-            return Redirect("./USearch/?Id=" + MasterList.Shelfmark);
+            return Redirect("../NoDdcSearch");
         }
 
         private bool MasterListExists(string id)

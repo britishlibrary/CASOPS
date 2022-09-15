@@ -20,17 +20,18 @@ namespace BL.ADS.CASOPS.Data2
     public virtual DbSet<MasterList> MasterLists { get; set; }
     public virtual DbSet<NewEtocFile> NewEtocFiles { get; set; }
     public virtual DbSet<TitleChange> TitleChanges { get; set; }
+    public virtual DbSet<Codes> Codes { get; set; }
 
-//    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-//    {
-//      if (!optionsBuilder.IsConfigured)
-//      {
-//#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-//        optionsBuilder.UseSqlServer("server= LTWX205779\\SQLEXPRESS;Trusted_Connection=true; Database=CAS");
-//      }
-//    }
+        //    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //    {
+        //      if (!optionsBuilder.IsConfigured)
+        //      {
+        //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
+        //        optionsBuilder.UseSqlServer("server= LTWX205779\\SQLEXPRESS;Trusted_Connection=true; Database=CAS");
+        //      }
+        //    }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
       modelBuilder.HasDefaultSchema("AD\\aoyede")
           .HasAnnotation("Relational:Collation", "Latin1_General_CI_AS");
@@ -315,7 +316,29 @@ namespace BL.ADS.CASOPS.Data2
             .HasDefaultValueSql("(' ')");
       });
 
-      OnModelCreatingPartial(modelBuilder);
+      modelBuilder.Entity<Codes>(entity =>
+            {
+
+                entity.ToTable("Codes", "dbo");
+                entity.Property(e => e.ID).HasColumnName("ID");
+
+                entity.Property(e => e.Ddc)
+                    .HasMaxLength(12)
+                    .IsUnicode(false)
+                    .HasColumnName("DDC");
+
+                entity.Property(e => e.Description)
+                    .HasMaxLength(255)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Sc)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("SC");
+
+            });
+
+            OnModelCreatingPartial(modelBuilder);
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
