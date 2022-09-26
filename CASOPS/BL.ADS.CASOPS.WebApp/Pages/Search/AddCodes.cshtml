@@ -15,13 +15,13 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="MasterList.Shelfmark" />
             <div class="form-group">
-                <label asp-for="MasterList.Ddc" class="control-label"></label>
+                <label asp-for="MasterList.Ddc" class="control-label">DDC</label>
                 <input asp-for="MasterList.Ddc" name="Ddc" class="form-control" />
 								<span asp-validation-for="MasterList.Ddc" class="text-danger">@ViewData["DdcMsg"]</span>
             </div>
 
             <div class="form-group">
-                <label asp-for="MasterList.Sc" class="control-label"></label>
+                <label asp-for="MasterList.Sc" class="control-label">SC</label>
                 <input asp-for="MasterList.Sc" name="Sc" class="form-control" />
 								<span asp-validation-for="MasterList.Sc" class="text-danger">@ViewData["ScMsg"]</span>
             </div>

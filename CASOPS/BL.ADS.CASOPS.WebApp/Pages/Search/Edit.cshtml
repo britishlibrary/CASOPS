@@ -10,12 +10,12 @@
 
 <hr />
 <div class="row">
-	<div class="col-md-4">
+	<div class="col-md-6">
 		<form method="post">
 			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 			<input type="hidden" asp-for="MasterList.Shelfmark" />
 			<div class="form-group">
-				<label asp-for="MasterList.Issn" class="control-label"></label>
+				<label asp-for="MasterList.Issn"  class="control-label">ISSN</label>
 				<input asp-for="MasterList.Issn" name ="Issn" class="form-control" />
 				<span asp-validation-for="MasterList.Issn" class="text-danger">@ViewData["IssnMsg"]</span>
 			</div>
@@ -46,22 +46,22 @@
 				<span asp-validation-for="MasterList.Removed" class="text-danger"></span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Ddc" class="control-label"></label>
+				<label asp-for="MasterList.Ddc" class="control-label">DDC</label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Ddc" class="form-control" />
 				<span asp-validation-for="MasterList.Ddc" class="text-danger"></span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Sc" class="control-label"></label>
+				<label asp-for="MasterList.Sc" class="control-label">SC</label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Sc" class="form-control" />
 				<span asp-validation-for="MasterList.Sc" class="text-danger"></span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Lc" class="control-label"></label>
+				<label asp-for="MasterList.Lc" class="control-label">LC</label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Lc" class="form-control" />
 				<span asp-validation-for="MasterList.Lc" class="text-danger"></span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Clax" class="control-label"></label>
+				<label asp-for="MasterList.Clax" class="control-label">CLAX</label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Clax" class="form-control" />
 				<span asp-validation-for="MasterList.Clax" class="text-danger"></span>
 			</div>
@@ -76,7 +76,7 @@
 				<span asp-validation-for="MasterList.Copies" class="text-danger">@ViewData["CopiesMsg"]</span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Lban" class="control-label"></label>
+				<label asp-for="MasterList.Lban" class="control-label">LBAN</label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Lban" class="form-control" />
 				<span asp-validation-for="MasterList.Lban" class="text-danger"></span>
 			</div>
@@ -86,22 +86,22 @@
 				<span asp-validation-for="MasterList.Adonis" class="text-danger"></span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Freq" class="control-label"></label>
+				<label asp-for="MasterList.Freq" class="control-label">Frequency</label>
 				<input asp-for="MasterList.Freq" name ="Freq" class="form-control" />
 				<span asp-validation-for="MasterList.Freq" class="text-danger">@ViewData["FreqMsg"]</span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Cty" class="control-label"></label>
+				<label asp-for="MasterList.Cty" class="control-label">CTY</label>
 				<input asp-for="MasterList.Cty" name ="Cty" class="form-control" />
 				<span asp-validation-for="MasterList.Cty" class="text-danger">@ViewData["CtyMsg"]</span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Rr" class="control-label"></label>
+				<label asp-for="MasterList.Rr" class="control-label">RR</label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Rr" class="form-control" />
 				<span asp-validation-for="MasterList.Rr" class="text-danger"></span>
 			</div>
 			<div class="form-group">
-				<label asp-for="MasterList.Cs" class="control-label"></label>
+				<label asp-for="MasterList.Cs" class="control-label">CS</label>
 				<input readonly="readonly" disabled="disabled" asp-for="MasterList.Cs" class="form-control" />
 				<span asp-validation-for="MasterList.Cs" class="text-danger"></span>
 			</div>

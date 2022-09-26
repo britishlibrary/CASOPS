@@ -15,7 +15,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="MasterList.Shelfmark" />
             <div class="form-group">
-                <label asp-for="MasterList.Ddc" class="control-label"></label>
+                <label asp-for="MasterList.Ddc" class="control-label">DDC</label>
                 <input asp-for="MasterList.Ddc" name="Ddc" class="form-control" />
 								<span asp-validation-for="MasterList.Ddc" class="text-danger">@ViewData["DdcMsg"]</span>
             </div>         

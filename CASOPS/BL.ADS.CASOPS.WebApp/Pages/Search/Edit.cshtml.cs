@@ -69,7 +69,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                  
 			      if (!Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\d{4}\-"))
 			      {
-				      IssnMsg = "Incorrect Dewey decimal code format";
+				      IssnMsg = "Incorrect Issn format";
               isfalse = true;
               //return Page();
 			      }
@@ -80,26 +80,26 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 				     
 			      //}
       			
-			      if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
-			      {
-				      CopiesMsg = "Incorrect Copies format";
-              isfalse = true;
+			      //if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
+			      //{
+				     // CopiesMsg = "Incorrect Copies format";
+         //     isfalse = true;
         
-			      }
+			      //}
     
-			      if (!Regex.IsMatch(Request.Form["Freq"].ToString().Trim(), @"^\w\b"))
-			      {
-				      FreqMsg = "Incorrect Freq format";
-              isfalse = true;
+			      //if (!Regex.IsMatch(Request.Form["Freq"].ToString().Trim(), @"^\w\b"))
+			      //{
+				     // FreqMsg = "Incorrect Freq format";
+         //     isfalse = true;
         
-			      }
+			      //}
 
-            if (!Regex.IsMatch(Request.Form["Cty"].ToString().Trim(), @"^\d{1,3}\b"))
-            {
-              CtyMsg = "Incorrect Cty format";
-              isfalse = true;
+         //   if (!Regex.IsMatch(Request.Form["Cty"].ToString().Trim(), @"^\d{1,3}\b"))
+         //   {
+         //     CtyMsg = "Incorrect Cty format";
+         //     isfalse = true;
         
-            }
+         //   }
 			    
 			          //if (!Regex.IsMatch(Request.Form["Status"].ToString(), @"^\d{1}\b"))
 			          //{
