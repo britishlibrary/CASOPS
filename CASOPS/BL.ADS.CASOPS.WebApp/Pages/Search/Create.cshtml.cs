@@ -47,7 +47,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 
             
             if (!string.IsNullOrEmpty(Request.Form["Issn"].ToString()) &&
-               !Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\d{4}(\-\d{4})\b"))
+               !Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\w{4}(\-\w{4})\b"))
             {
               IsMsg = "Please enter a valid Issn";
               return Page();

@@ -275,10 +275,20 @@ namespace BL.ADS.CASOPS.WinSvc
 					{
 						status = "N";
 					}
+					string _issn = line.Split(',')[1];
+
+					if (!string.IsNullOrEmpty(_issn))
+					{
+						_issn = _issn.Insert(4, "-");
+					}
+					else 
+					{ 
+						_issn = _configuration.GetValue<string>("MissingIssn");
+					}
 					var newRecord = new NewEtocFile()
 					{
 						Shelfmark = line.Split(',')[0].Insert(4, "."),
-						Issn = line.Split(',')[1].Insert(4, "-"),
+						Issn = _issn,
 						Title = line.Split(',')[2],
 						Status = status,
 						Copy = line.Split(',')[4],
@@ -312,6 +322,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				foreach (var uResult in uResults)
 				{
 					var mResult = _dbContext.MasterLists.Where(x => x.Shelfmark == uResult.Shelfmark).Single();
+					mResult.Issn = uResult.Issn;
 					mResult.Title = uResult.Title;
 					mResult.Status = "l";
 					mResult.Copy = uResult.Copy;

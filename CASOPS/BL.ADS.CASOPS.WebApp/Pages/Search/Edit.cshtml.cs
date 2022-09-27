@@ -67,7 +67,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 return Page();
             }
                  
-			      if (!Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\d{4}\-"))
+			      if (!Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\w{4}\-"))
 			      {
 				      IssnMsg = "Incorrect Issn format";
               isfalse = true;
