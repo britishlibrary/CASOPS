@@ -72,7 +72,7 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Copies" class="control-label"></label>
-				<input asp-for="MasterList.Copies" name ="Copies" class="form-control" />
+				<input asp-for="MasterList.Copies" type="number" min="0" max="10" name ="Copies" class="form-control" />
 				<span asp-validation-for="MasterList.Copies" class="text-danger">@ViewData["CopiesMsg"]</span>
 			</div>
 			<div class="form-group">

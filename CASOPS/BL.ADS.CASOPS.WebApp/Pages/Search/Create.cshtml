@@ -20,12 +20,12 @@
 						<div class="form-group">
                 <label asp-for="MasterList.Issn" class="control-label">ISSN</label>
                 <input asp-for="MasterList.Issn" name ="Issn"class="form-control" />
-								<span asp-validation-for="MasterList.Issn" class="text-danger">@ViewData["IsMsg"]</span>
+								<span asp-validation-for="MasterList.Issn" class="text-danger">@ViewData["IssnMsg"]</span>
             </div>
             <div class="form-group">
                 <label asp-for="MasterList.Title" class="control-label"></label>
                 <input asp-for="MasterList.Title" name ="Title" class="form-control" />
-                <span asp-validation-for="MasterList.Title" class="text-danger"></span>
+								<span asp-validation-for="MasterList.Title" class="text-danger">@ViewData["TitleMsg"]</span>
             </div>
             @*<div class="form-group">
                 <label asp-for="MasterList.Publisher" class="control-label"></label>

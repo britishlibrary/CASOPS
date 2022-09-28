@@ -18,7 +18,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         [ViewData]
         public string ShMsg { get; set; }
         [ViewData]
-        public string IsMsg { get; set; }
+        public string TitleMsg { get; set; }
+        [ViewData]
+        public string IssnMsg { get; set; }
 
         public CreateModel(CASContext context)
         {
@@ -45,17 +47,22 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 return Page();
             }
 
-            
-            if (!string.IsNullOrEmpty(Request.Form["Issn"].ToString()) &&
-               !Regex.IsMatch(Request.Form["Issn"].ToString(), @"^\w{4}(\-\w{4})\b"))
+
+            if (!Regex.IsMatch(Request.Form["Title"].ToString().Trim(), @"^\w+"))
             {
-              IsMsg = "Please enter a valid Issn";
+              TitleMsg = "Please enter a title";
+              return Page();
+            }
+            if (!Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\w{4}\-\w{4}"))
+            {
+              IssnMsg = "Use a valid ISSN format or use NONE-XXXX";
               return Page();
             }
             if (!string.IsNullOrEmpty(Request.Form["Shelfmark"].ToString()))
             {
                 if (Regex.IsMatch(Request.Form["Shelfmark"].ToString(), @"^\d{4}(\.\d{6})\b"))
                 {
+                   
                     if (await _context.MasterLists.AnyAsync(m => m.Shelfmark == Request.Form["Shelfmark"].ToString()))
                     {
                       ShMsg = "Shelfmark already in use.";

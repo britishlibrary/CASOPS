@@ -71,51 +71,29 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 			      {
 				      IssnMsg = "Incorrect Issn format";
               isfalse = true;
-              //return Page();
-			      }
-			    
-            //if (!Regex.IsMatch(Request.Form["Publisher"].ToString().Trim(), @"^\w+"))
-			      //{
-				     // PubMsg = "Incorrect Publisher format";
-				     
-			      //}
-      			
-			      //if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
-			      //{
-				     // CopiesMsg = "Incorrect Copies format";
-         //     isfalse = true;
-        
-			      //}
-    
-			      //if (!Regex.IsMatch(Request.Form["Freq"].ToString().Trim(), @"^\w\b"))
-			      //{
-				     // FreqMsg = "Incorrect Freq format";
-         //     isfalse = true;
-        
-			      //}
+   		      }
 
-         //   if (!Regex.IsMatch(Request.Form["Cty"].ToString().Trim(), @"^\d{1,3}\b"))
-         //   {
-         //     CtyMsg = "Incorrect Cty format";
-         //     isfalse = true;
-        
-         //   }
-			    
-			          //if (!Regex.IsMatch(Request.Form["Status"].ToString(), @"^\d{1}\b"))
-			          //{
-			          //	//StatusMsg = "Incorrect Status format";
-			          //	return Page();
-			          //}
-             if(isfalse)
-			       {
-                return Page();
-             }
+            int _copies = 0;
+
+            if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
+            {
+              _copies = 1;
+            }
+			      else 
+            {
+              _copies = Convert.ToByte(Request.Form["Copies"].ToString().Trim());
+            }
+            			
+			      if (isfalse)
+			      {
+              return Page();
+            }
+
 			      try
             {
-              
               MasterList.Issn = Request.Form["Issn"].ToString();
-              //MasterList.Publisher = Request.Form["Publisher"].ToString().Trim();
-              MasterList.Copies = Convert.ToByte(Request.Form["Copies"].ToString().Trim());
+              //MasterList.Title = Request.Form["Title"].ToString().Trim();
+              MasterList.Copies = (byte)_copies;
               MasterList.Freq = Request.Form["Freq"].ToString().Trim();
               MasterList.Cty = Request.Form["Cty"].ToString().Trim();
               _context.Update(MasterList);
