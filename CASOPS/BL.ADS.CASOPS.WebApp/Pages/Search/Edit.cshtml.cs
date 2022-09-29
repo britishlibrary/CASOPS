@@ -96,6 +96,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
               MasterList.Copies = (byte)_copies;
               MasterList.Freq = Request.Form["Freq"].ToString().Trim();
               MasterList.Cty = Request.Form["Cty"].ToString().Trim();
+              MasterList.Ddc = Request.Form["Ddc"].ToString().Trim();
+              MasterList.Sc = Request.Form["Sc"].ToString().Trim();
               _context.Update(MasterList);
               await _context.SaveChangesAsync();
             }
