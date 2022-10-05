@@ -60,8 +60,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         }
         private void GenerateChangeFile(List<TitleChange> results)
         {
-
-          using (StreamWriter w = new StreamWriter(@"C:\CASOPSArchive\Export\Change.txt"))
+        
+          using (StreamWriter w = new StreamWriter(_configuration.GetValue<string>("Change")))
 
             foreach (var result in results)
             {

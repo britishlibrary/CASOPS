@@ -72,8 +72,16 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 				      IssnMsg = "Incorrect Issn format";
               isfalse = true;
    		      }
+            var t = Request.Form["Frequency"].ToString();
+            var p = Request.Form["Publisher"].ToString();
 
-            int _copies = 0;
+			      if (Request.Form["Frequency"].ToString() != " " & !Regex.IsMatch(Request.Form["Frequency"].ToString().Trim(), @"^[A-Z]$"))
+			      {
+				      FreqMsg = "Incorrect Frequency format";
+				      isfalse = true;
+			      }
+
+			      int _copies = 0;
 
             if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
             {
@@ -92,9 +100,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 			      try
             {
               MasterList.Issn = Request.Form["Issn"].ToString();
-              //MasterList.Title = Request.Form["Title"].ToString().Trim();
+              MasterList.Publisher = Request.Form["Publisher"].ToString().Trim();
               MasterList.Copies = (byte)_copies;
-              MasterList.Freq = Request.Form["Freq"].ToString().Trim();
+              MasterList.Freq = Request.Form["Frequency"].ToString().Trim();
               MasterList.Cty = Request.Form["Cty"].ToString().Trim();
               MasterList.Ddc = Request.Form["Ddc"].ToString().Trim();
               MasterList.Sc = Request.Form["Sc"].ToString().Trim();

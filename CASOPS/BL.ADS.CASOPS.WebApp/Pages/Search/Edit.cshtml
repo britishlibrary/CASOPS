@@ -21,7 +21,7 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Title" class="control-label"></label>
-				<input asp-for="MasterList.Title" class="form-control" />
+				<input asp-for="MasterList.Title" disabled="disabled" class="form-control" />
 				<a asp-page="/ChangeTitle" asp-route-Id="@EditModel.ShelfmarkId">Change Title</a>
 				<span asp-validation-for="MasterList.Title" class="text-danger"></span>
 			</div>
@@ -32,7 +32,7 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Status" class="control-label"></label>
-				<input asp-for="MasterList.Status" class="form-control" />
+				<input asp-for="MasterList.Status" disabled="disabled" class="form-control" />
 				<span asp-validation-for="MasterList.Status" class="text-danger"></span>
 			</div>
 			<div class="form-group">
@@ -87,7 +87,22 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Freq" class="control-label">Frequency</label>
-				<input asp-for="MasterList.Freq" name ="Freq" class="form-control" />
+				<input asp-for="MasterList.Freq" name="Frequency" class="form-control" />
+				@*<select id="Frequency" name="Frequency" class="form-control">
+						<option value=" "> </option>
+						<option value="J">J</option>
+						<option value="T">T</option>
+						<option value="W">W</option>
+						<option value="A">A</option>
+						<option value="S">S</option>
+						<option value="?">?</option>
+						<option value="D">D</option>
+						<option value="F">F</option>
+						<option value="Q">Q</option>
+						<option value="M">M</option>
+						<option value="B">B</option>
+						<option value="I">I</option>
+					</select>*@
 				<span asp-validation-for="MasterList.Freq" class="text-danger">@ViewData["FreqMsg"]</span>
 			</div>
 			<div class="form-group">
