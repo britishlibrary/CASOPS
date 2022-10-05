@@ -54,13 +54,16 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         // For more details, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+            MasterList.Ddc = Request.Form["Ddc"].ToString();
+            MasterList.Sc = Request.Form["Sc"].ToString();
             if (!ModelState.IsValid)
             {
                 return Page();
             }
-            if (!Regex.IsMatch(Request.Form["Ddc"].ToString(), @"^\d{3}(\.)"))
+            if (!Regex.IsMatch(Request.Form["Ddc"].ToString(), @"^\d{3}"))
             {
-              DdcMsg = "Incorrect Dewey decimal code format";
+              DdcMsg = "Incorrect Dewey Decimal Code format";
               return Page();
             }
             if (!Regex.IsMatch(Request.Form["Sc"].ToString(), @"^\w+"))
@@ -71,15 +74,10 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 
             try
             {
-              MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+                MasterList.Ddc = MasterList.Ddc.TrimEnd('.');
+                _context.Update(MasterList);
 
-              MasterList.Ddc = Request.Form["Ddc"].ToString();
-
-              MasterList.Sc = Request.Form["Sc"].ToString();
-
-              _context.Update(MasterList);
-
-              await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {

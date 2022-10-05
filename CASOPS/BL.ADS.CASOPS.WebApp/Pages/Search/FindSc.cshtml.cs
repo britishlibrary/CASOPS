@@ -55,9 +55,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-            if (!Regex.IsMatch(Request.Form["Ddc"].ToString(), @"^\d{3}(\.)"))
+            if (!Regex.IsMatch(Request.Form["Ddc"].ToString(), @"^\d{3}"))
             {
-              DdcMsg = "Incorrect Dewey decimal code format";
+              DdcMsg = "Incorrect Dewey Decimal Code format";
               return Page();
             }
             //if (!Regex.IsMatch(Request.Form["Sc"].ToString(), @"^\w+"))
