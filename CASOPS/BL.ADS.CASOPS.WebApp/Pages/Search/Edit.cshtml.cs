@@ -66,19 +66,17 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return Page();
             }
-                 
-			      if (!Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\w{4}\-"))
+          
+            if (!string.IsNullOrWhiteSpace(Request.Form["Issn"].ToString()) & !Regex.IsMatch(Request.Form["Issn"].ToString().Trim(), @"^\w{4}\-"))
 			      {
 				      IssnMsg = "Incorrect Issn format";
               isfalse = true;
    		      }
-            var t = Request.Form["Frequency"].ToString();
-            var p = Request.Form["Publisher"].ToString();
-
-			      if (Request.Form["Frequency"].ToString() != " " & !Regex.IsMatch(Request.Form["Frequency"].ToString().Trim(), @"^[A-Z]$"))
+      
+            if (!string.IsNullOrWhiteSpace(Request.Form["Frequency"].ToString()) & !Regex.IsMatch(Request.Form["Frequency"].ToString().Trim(), @"^[a-zA-Z]$"))
 			      {
-				      FreqMsg = "Incorrect Frequency format";
-				      isfalse = true;
+				       FreqMsg = "Incorrect Frequency format";
+				       isfalse = true;
 			      }
 
 			      int _copies = 0;
@@ -102,7 +100,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
               MasterList.Issn = Request.Form["Issn"].ToString();
               MasterList.Publisher = Request.Form["Publisher"].ToString().Trim();
               MasterList.Copies = (byte)_copies;
-              MasterList.Freq = Request.Form["Frequency"].ToString().Trim();
+              MasterList.Freq = Request.Form["Frequency"].ToString().ToUpper();
               MasterList.Cty = Request.Form["Cty"].ToString().Trim();
               MasterList.Ddc = Request.Form["Ddc"].ToString().Trim();
               MasterList.Sc = Request.Form["Sc"].ToString().Trim();
