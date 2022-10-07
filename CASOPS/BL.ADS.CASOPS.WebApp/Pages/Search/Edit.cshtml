@@ -87,7 +87,7 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Freq" class="control-label">Frequency</label>
-				<input asp-for="MasterList.Freq" name="Frequency" class="form-control" />
+				<input asp-for="MasterList.Freq" name="Frequency" maxlength="1" class="form-control" />
 				@*<select id="Frequency" name="Frequency" class="form-control">
 						<option value=" "> </option>
 						<option value="J">J</option>
@@ -107,7 +107,7 @@
 			</div>
 			<div class="form-group">
 				<label asp-for="MasterList.Cty" class="control-label">CTY</label>
-				<input asp-for="MasterList.Cty" name ="Cty" class="form-control" />
+				<input asp-for="MasterList.Cty" name ="Cty" maxlength="2" class="form-control" />
 				<span asp-validation-for="MasterList.Cty" class="text-danger">@ViewData["CtyMsg"]</span>
 			</div>
 			<div class="form-group">
