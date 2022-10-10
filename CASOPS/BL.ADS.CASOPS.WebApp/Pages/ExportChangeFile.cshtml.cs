@@ -50,7 +50,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
             return Page();
           }
 
-          var results = await _context.TitleChanges.Where(x => x.Dateofchange >= dtStart & x.Dateofchange <= dtEnd)
+          var results = await _context.TitleChanges.Where(x => x.Dateofchange >= dtStart & x.Dateofchange <= dtEnd.AddDays(1))
                                              .ToListAsync();
           GenerateChangeFile(results);
 
@@ -61,7 +61,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         private void GenerateChangeFile(List<TitleChange> results)
         {
         
-          using (StreamWriter w = new StreamWriter(_configuration.GetValue<string>("Change")))
+            using (StreamWriter w = new StreamWriter(_configuration.GetValue<string>("Change")))
 
             foreach (var result in results)
             {
