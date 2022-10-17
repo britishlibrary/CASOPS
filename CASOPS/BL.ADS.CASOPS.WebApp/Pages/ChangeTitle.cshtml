@@ -53,16 +53,15 @@
 		<div class="form-group">
 			<label asp-for="TitleChange.Reason" class="control-label"></label>
 			<select id="Role" name="Reason" class="form-control">
-				<option value=""></option>
-				<option value="CHANGE OF TITLE- CONTINUED AS">CHANGE OF TITLE- CONTINUED AS</option>
-				<option value="NEW TITLE ADDED TO MASTER FILE">NEW TITLE ADDED TO MASTER FILE</option>
-				<option value="CANCELLED- CEASED PUBLICATION">CANCELLED - CEASED PUBLICATION</option>
+				<option value="CHANGE OF TITLE - CONTINUED AS">CHANGE OF TITLE - CONTINUED AS</option>
+				<option value="CHANGE OF SHELFMARK- CONTINUED AS">CHANGE OF SHELFMARK- CONTINUED AS</option>
 			</select>
 			<span asp-validation-for="TitleChange.Reason" class="text-danger"></span>
 		</div>
 		<table>
 			<tr>
 				<td><input type="submit" value="Save Change" class="btn btn-primary" asp-page-handler="AddChange" /></td>
+				<td><input type="submit" value="Cancel Publication" class="btn btn-primary" asp-page-handler="CancelPublication" /></td>
 				<td><a asp-page="/Search/Edit" asp-route-Id="@ChangeTitleModel.ShelfmarkId">Back</a></td>
 			</tr>
 		</table>
