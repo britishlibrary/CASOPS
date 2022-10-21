@@ -98,7 +98,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 			      try
             {
               MasterList.Issn = Request.Form["Issn"].ToString();
-              MasterList.Publisher = Request.Form["Publisher"].ToString().Trim();
+              MasterList.Publisher = Request.Form["Pub"].ToString().Trim();
               MasterList.Copies = (byte)_copies;
               MasterList.Freq = Request.Form["Frequency"].ToString().ToUpper();
               MasterList.Cty = Request.Form["Cty"].ToString().Trim();
