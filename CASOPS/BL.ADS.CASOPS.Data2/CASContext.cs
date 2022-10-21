@@ -129,7 +129,7 @@ namespace BL.ADS.CASOPS.Data2
             .HasColumnName("CS");
 
         entity.Property(e => e.Cty)
-            .HasMaxLength(3)
+            .HasMaxLength(2)
             .IsUnicode(false)
             .HasColumnName("CTY")
             .IsFixedLength(true);
