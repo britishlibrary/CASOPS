@@ -66,23 +66,13 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         Log.Error(ex, ex.Message);
     
 			}
-			
-
-    }
+	  }
 
     private async Task GenerateMasterList()
     {
       var blMasterList = _configuration.GetValue<string>("blMasterList");
      
-      CsvContext cc = new CsvContext();
-
-      CsvFileDescription outputFileDescription = new CsvFileDescription
-      {
-        SeparatorChar = ',', // tab delimited
-        FirstLineHasColumnNames = true, // no column names in first record
-      };
-
-			try
+      try
 			{
         var results = _dbContext.MasterLists.Where(s => s.Status == "l").ToList()
                      .Select(x => new
@@ -101,9 +91,21 @@ namespace BL.ADS.CASOPS.WebApp.Pages
                        x.Rr,
                        x.Cs
                      });
+        using (var file = System.IO.File.CreateText(blMasterList))
+        {
+          foreach (var result in results)
+          {
+            file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + result.Title + "\",\""
+            + "\",\"" + result.Publisher + "\",\"" + result.Ddc + "\",\"" + result.Sc + "\",\"" + result.Lc + "\""
+            + "\",\"" + result.Col8 + "\",\""
+            + "\",\"" + result.Col9 + "\",\""
+            + "\",\"" + result.Freq + "\",\""
+            + "\",\"" + result.Cty + "\",\""
+            + "\",\"" + result.Rr + "\",\""
+            + "\",\"" + result.Cs + "\",\"")));
+          }
 
-
-        cc.Write(results, blMasterList, outputFileDescription);
+        }
 
         GenerateHDRFile();
 

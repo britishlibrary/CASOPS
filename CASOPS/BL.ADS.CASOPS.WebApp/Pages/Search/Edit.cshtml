@@ -88,21 +88,6 @@
 			<div class="form-group">
 				<label asp-for="MasterList.Freq" class="control-label">Frequency</label>
 				<input asp-for="MasterList.Freq" name="Frequency" maxlength="1" class="form-control" />
-				@*<select id="Frequency" name="Frequency" class="form-control">
-						<option value=" "> </option>
-						<option value="J">J</option>
-						<option value="T">T</option>
-						<option value="W">W</option>
-						<option value="A">A</option>
-						<option value="S">S</option>
-						<option value="?">?</option>
-						<option value="D">D</option>
-						<option value="F">F</option>
-						<option value="Q">Q</option>
-						<option value="M">M</option>
-						<option value="B">B</option>
-						<option value="I">I</option>
-					</select>*@
 				<span asp-validation-for="MasterList.Freq" class="text-danger">@ViewData["FreqMsg"]</span>
 			</div>
 			<div class="form-group">

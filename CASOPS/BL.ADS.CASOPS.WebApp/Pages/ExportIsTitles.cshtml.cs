@@ -9,6 +9,7 @@ using BL.ADS.CASOPS.Domain2;
 using LINQtoCSV;
 using Microsoft.Extensions.Configuration;
 using Serilog;
+using System.Text;
 
 namespace BL.ADS.CASOPS.WebApp.Pages
 {
@@ -68,39 +69,49 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         public async Task GenerateIsTitles()
         {
           var isTitles = _configuration.GetValue<string>("isTitles");
-         
-          CsvContext cc = new CsvContext();
+          var isTitlesasc = _configuration.GetValue<string>("isTitlesasc");
 
+          CsvContext cc = new CsvContext();
+      
           CsvFileDescription outputFileDescription = new CsvFileDescription
           {
-            SeparatorChar = ',', // tab delimited
+            SeparatorChar = '\t', // tab delimited
             FirstLineHasColumnNames = true, // no column names in first record
           };
+     
 
           try
           {
 
-				    var results = _dbContext.MasterLists.Where(s => s.Status == "l").ToList()
-										 .Select(x => new
-										 {
-											 x.Shelfmark,
-											 x.Issn,
-											 x.Title,
-											 x.Ddc,
-											 x.Sc,
-											 x.Lc
-										 });
+				        var results = _dbContext.MasterLists.Where(s => s.Status == "l").ToList()
+										     .Select(x => new
+										     {
+											     x.Shelfmark,
+											     x.Issn,
+											     x.Title,
+											     x.Ddc,
+											     x.Sc,
+											     x.Lc
+										     });
 
+            using (var file = System.IO.File.CreateText(isTitles))
+            {
+              foreach (var result in results)
+              {
+                file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + 
+                  result.Title + "\",\"" + result.Ddc + "\",\"" + result.Sc + "\",\"" + result.Lc + "\"")));
+              }
+            }
 
-				    cc.Write(results, isTitles, outputFileDescription);
+            cc.Write(results, isTitlesasc, outputFileDescription);
 
             await UpdateExportFile("Completed");
-          }
-          catch (Exception e)
-          {
-            Log.Error(e, e.Message);
-            await UpdateExportFile("Failed");
-          }
-        }
+              }
+              catch (Exception e)
+              {
+                Log.Error(e, e.Message);
+                await UpdateExportFile("Failed");
+              }
+            }
   }
 }
