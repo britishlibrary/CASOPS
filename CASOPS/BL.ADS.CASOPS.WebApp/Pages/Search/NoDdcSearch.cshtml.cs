@@ -23,7 +23,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 
         public async Task OnGetAsync()
         {
-            MasterList = await _context.MasterLists.Where(x => x.Ddc == null)
+            MasterList = await _context.MasterLists.Where(x => x.Ddc == null || x.Ddc == "")
                                                    .OrderBy(n => n.Shelfmark)
                                                    .ToListAsync();
         }
