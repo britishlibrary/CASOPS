@@ -121,31 +121,6 @@ namespace BL.ADS.CASOPS.WebApp.Pages
             return Redirect("./Search/"); 
         }
 
-        public async Task<IActionResult> OnPostCancelPublicationAsync()
-        {
-          if (Regex.IsMatch(Request.Form["NewShelfmark"], @"^\d{4}(\.\d{6})"))
-          {
-            Msg = "Remove new shelfmark before you cancel";
-            Pad = "...";
-            return Page();
-          }
-			    else 
-          {
-              try
-              {
-                MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-                MasterList.Removed = DateTime.Now;
-                MasterList.Status = "d";
-                _context.Attach(MasterList).State = EntityState.Modified;
-                await _context.SaveChangesAsync();
-              }
-              catch (Exception ex)
-              {
-                ex.InnerException.ToString();
-              }
-          }
-       
-          return Redirect("./Search/");
-        }
+      
     }
 }

@@ -28,6 +28,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         public string PubMsg { get; set; }
         [ViewData]
         public string CopiesMsg { get; set; }
+        [ViewData]
+        public string StatusMsg { get; set; }
+
 
         [BindProperty]
         public static string ShelfmarkId { get; set; }
@@ -78,8 +81,8 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 				       FreqMsg = "Incorrect Frequency format";
 				       isfalse = true;
 			      }
-
-			      int _copies = 0;
+           
+            int _copies = 0;
 
             if (!Regex.IsMatch(Request.Form["Copies"].ToString().Trim(), @"^\d{1,3}\b"))
             {
@@ -104,9 +107,10 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
               MasterList.Cty = Request.Form["Cty"].ToString().Trim();
               MasterList.Ddc = Request.Form["Ddc"].ToString().Trim();
               MasterList.Sc = Request.Form["Sc"].ToString().Trim();
+              MasterList.Status = Request.Form["Status"].ToString().Trim();
               _context.Update(MasterList);
               await _context.SaveChangesAsync();
-            }
+             }
             catch (DbUpdateConcurrencyException)
             {
                 if (!MasterListExists(MasterList.Shelfmark))

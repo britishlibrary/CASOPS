@@ -23,6 +23,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         [ViewData]
         public string ScMsg { get; set; }
 
+        [ViewData]
+        public string PubMsg { get; set; }
+
         [BindProperty]
         public MasterList MasterList { get; set; }
 
@@ -57,6 +60,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
             MasterList.Ddc = Request.Form["Ddc"].ToString();
             MasterList.Sc = Request.Form["Sc"].ToString();
+            MasterList.Publisher = Request.Form["Pub"].ToString();
             if (!ModelState.IsValid)
             {
                 return Page();
