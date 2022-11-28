@@ -1,0 +1,54 @@
+﻿@page
+@model BL.ADS.CASOPS.WebApp.Pages.NewChangeTitleModel
+@{
+	ViewData["Title"] = "ChangeTitle";
+}
+
+<div class="row">
+	<div class="col-md-6">
+		<form method="post">
+					<div class="form-group">
+						<label asp-for="MasterList.Shelfmark" class="control-label"></label>
+						<input asp-for="MasterList.Shelfmark" name="Shelfmark" class="form-control" />
+						<span asp-validation-for="MasterList.Shelfmark" class="text-danger">@ViewData["Msg"]</span>
+					</div>
+					<div class="form-group">
+						<label asp-for="MasterList.Issn" class="control-label">NewISSN</label>
+						<input asp-for="MasterList.Issn" name="Issn" class="form-control" />
+						<span asp-validation-for="MasterList.Issn" class="text-danger"></span>
+					</div>
+					<div class="form-group">
+						<label asp-for="MasterList.Title" class="control-label"></label>
+						<input asp-for="MasterList.Title" name="Title" class="form-control" />
+						<span asp-validation-for="MasterList.Title" class="text-danger"></span>
+					</div>
+	
+			<div class="form-group">
+				<label asp-for="TitleChange.LastIssue" class="control-label">Issue Comment</label>
+				<input asp-for="TitleChange.LastIssue" name="Title" class="form-control" />
+				<span asp-validation-for="TitleChange.LastIssue" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="TitleChange.Reason" class="control-label"></label>
+				<select id="Role" name="Reason" class="form-control">
+					<option value="CANCELLED - CEASED PUBLICATION">CANCELLED - CEASED PUBLICATION</option>
+					<option value="NO LONGER CURRENT AT DSC">NO LONGER CURRENT AT DSC</option>
+					<option value="CHANGE OF TITLE - CONTINUED AS">CHANGE OF TITLE - CONTINUED AS</option>
+					<option value="CHANGE OF TITLE- CONTINUED IN">CHANGE OF TITLE- CONTINUED IN</option>
+					<option value="CANCELLED UNABLE TO SECURE SUPPLY">CANCELLED UNABLE TO SECURE SUPPLY</option>
+					<option value="NEW TITLE ADDED TO MASTER FILE">NEW TITLE ADDED TO MASTER FILE</option>
+					<option value="TITLE REMOVED FROM MASTER FILE">TITLE REMOVED FROM MASTER FILE</option>
+					<option value="CHANGE OF SHELFMARK- CONTINUED AS">CHANGE OF SHELFMARK - CONTINUED AS</option>
+				</select>
+				<span asp-validation-for="TitleChange.Reason" class="text-danger"></span>
+			</div>
+			<table>
+				<tr>
+					<td><input type="submit" value="Save Change" class="btn btn-primary" asp-page-handler="AddChange" /></td>
+					<td><a asp-page="/Search/Edit" asp-route-Id="@ChangeTitleModel.ShelfmarkId">Back</a></td>
+				</tr>
+			</table>
+
+		</form>
+	</div>
+</div>

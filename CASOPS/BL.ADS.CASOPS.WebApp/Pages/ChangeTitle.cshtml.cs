@@ -78,31 +78,16 @@ namespace BL.ADS.CASOPS.WebApp.Pages
                   OldIssn = MasterList.Issn,
                   OldTitle = MasterList.Title,
                   Dateofchange = DateTime.Now,
-                  NewShelfmark = Request.Form["NewShelfmark"],
-                  NewIssn = Request.Form["NewIssn"],
+                  NewShelfmark = Request.Form["NewShelfmark"].ToString(),
+                  NewIssn = Request.Form["NewIssn"].ToString(),
                   NewTitle = Request.Form["NewTitle"].ToString().ToUpper(),
-                  LastIssue = Request.Form["LastIssue"],
-                  Reason = Request.Form["Reason"]
+                  LastIssue = Request.Form["LastIssue"].ToString(),
+                  Reason = Request.Form["Reason"].ToString()
                 };
                 await _context.TitleChanges.AddAsync(titleChange);
                 await _context.SaveChangesAsync();
 
-						    var newTitle = new MasterList()
-						    {
-							    Shelfmark = Request.Form["NewShelfmark"],
-							    Issn = Request.Form["NewIssn"],
-							    Title = Request.Form["NewTitle"].ToString().ToUpper(),
-							    Added = System.DateTime.Now,
-							    Status = "l"
-						    };
-						    await _context.MasterLists.AddAsync(newTitle);
-						    await _context.SaveChangesAsync();
-
-						    MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-						    MasterList.Removed = DateTime.Now;
-						    MasterList.Status = "d";
-                _context.Attach(MasterList).State = EntityState.Modified;
-                await _context.SaveChangesAsync();
+						   
               }
               catch (Exception ex)
               {
@@ -121,6 +106,18 @@ namespace BL.ADS.CASOPS.WebApp.Pages
             return Redirect("./Search/"); 
         }
 
-      
+		    public  async Task<IActionResult> OnPostFindDetails()
+		    {
+          
+          if (!Regex.IsMatch(Request.Form["NewShelfmark"], @"^\d{4}(\.\d{6})"))
+			    {
+				    Msg = "Shelfmark format in correct";
+				    Pad = "...";
+				    return Page();
+			    }
+          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+
+          return Redirect("./NewChangeTitle/?Id=" + Request.Form["NewShelfmark"]);
     }
+	}
 }
