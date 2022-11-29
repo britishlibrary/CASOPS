@@ -3,7 +3,7 @@
 @{
 	ViewData["Title"] = "ChangeTitle";
 }
-
+<h3>New Title with Shelfmark  @ChangeTitleModel.ShelfmarkId</h3>
 <div class="row">
 	<div class="col-md-6">
 		<form method="post">
@@ -31,12 +31,12 @@
 			<div class="form-group">
 				<label asp-for="TitleChange.Reason" class="control-label"></label>
 				<select id="Role" name="Reason" class="form-control">
+					<option value="NEW TITLE ADDED TO MASTER FILE">NEW TITLE ADDED TO MASTER FILE</option>
 					<option value="CANCELLED - CEASED PUBLICATION">CANCELLED - CEASED PUBLICATION</option>
 					<option value="NO LONGER CURRENT AT DSC">NO LONGER CURRENT AT DSC</option>
 					<option value="CHANGE OF TITLE - CONTINUED AS">CHANGE OF TITLE - CONTINUED AS</option>
 					<option value="CHANGE OF TITLE- CONTINUED IN">CHANGE OF TITLE- CONTINUED IN</option>
 					<option value="CANCELLED UNABLE TO SECURE SUPPLY">CANCELLED UNABLE TO SECURE SUPPLY</option>
-					<option value="NEW TITLE ADDED TO MASTER FILE">NEW TITLE ADDED TO MASTER FILE</option>
 					<option value="TITLE REMOVED FROM MASTER FILE">TITLE REMOVED FROM MASTER FILE</option>
 					<option value="CHANGE OF SHELFMARK- CONTINUED AS">CHANGE OF SHELFMARK - CONTINUED AS</option>
 				</select>
