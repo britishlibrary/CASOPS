@@ -74,10 +74,10 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
             try
             {
-
+                MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
                 string ns = string.IsNullOrEmpty(Request.Form["NewShelfmark"].ToString()) ? MasterList.Shelfmark : Request.Form["NewShelfmark"].ToString();
                 string ni = string.IsNullOrEmpty(Request.Form["NewIssn"].ToString()) ? MasterList.Issn : Request.Form["NewIssn"].ToString();
-                string nt = string.IsNullOrEmpty(Request.Form["Title"].ToString()) ? MasterList.Title : Request.Form["Title"].ToString();
+                string nt = string.IsNullOrEmpty(Request.Form["NewTitle"].ToString()) ? MasterList.Title : Request.Form["NewTitle"].ToString();
                 var titleChange = new TitleChange()
                 {
                   OldShelfmark = MasterList.Shelfmark,
