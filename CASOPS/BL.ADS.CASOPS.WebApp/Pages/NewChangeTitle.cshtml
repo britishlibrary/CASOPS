@@ -8,17 +8,17 @@
 	<div class="col-md-6">
 		<form method="post">
 					<div class="form-group">
-						<label asp-for="MasterList.Shelfmark" class="control-label"></label>
+						<label asp-for="MasterList.Shelfmark" class="control-label">New Shelfmark</label>
 						<input asp-for="MasterList.Shelfmark" name="Shelfmark" class="form-control" />
 						<span asp-validation-for="MasterList.Shelfmark" class="text-danger">@ViewData["Msg"]</span>
 					</div>
 					<div class="form-group">
-						<label asp-for="MasterList.Issn" class="control-label">NewISSN</label>
+						<label asp-for="MasterList.Issn" class="control-label">New ISSN</label>
 						<input asp-for="MasterList.Issn" name="Issn" class="form-control" />
 						<span asp-validation-for="MasterList.Issn" class="text-danger"></span>
 					</div>
 					<div class="form-group">
-						<label asp-for="MasterList.Title" class="control-label"></label>
+						<label asp-for="MasterList.Title" class="control-label">New Title</label>
 						<input asp-for="MasterList.Title" name="Title" class="form-control" />
 						<span asp-validation-for="MasterList.Title" class="text-danger"></span>
 					</div>

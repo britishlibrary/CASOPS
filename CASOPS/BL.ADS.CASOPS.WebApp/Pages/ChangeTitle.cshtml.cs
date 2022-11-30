@@ -57,46 +57,49 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 
         public async Task<IActionResult> OnPostAddChangeAsync()
         {
-          if (Regex.IsMatch(Request.Form["NewShelfmark"], @"^\d{4}(\.\d{6})"))
-          {
+            if (Regex.IsMatch(Request.Form["NewShelfmark"], @"^\d{4}(\.\d{6})"))
+            {
+              var NewShelfmarkId = Request.Form["NewShelfmark"].ToString();
+              MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == NewShelfmarkId);
+
+              if (MasterList == null)
+              {
+                Msg = "Shelfmark not found ";
+                Pad = "...";
+                MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+                return Page();
+              }
+
+            }
 
             try
             {
-              MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-              string ns = string.IsNullOrEmpty(Request.Form["NewShelfmark"].ToString()) ? MasterList.Shelfmark : Request.Form["NewShelfmark"].ToString();
-              string ni = string.IsNullOrEmpty(Request.Form["NewIssn"].ToString()) ? MasterList.Issn : Request.Form["NewIssn"].ToString();
-              string nt = string.IsNullOrEmpty(Request.Form["Title"].ToString()) ? MasterList.Title : Request.Form["Title"].ToString();
-              var titleChange = new TitleChange()
-              {
-                OldShelfmark = MasterList.Shelfmark,
-                OldIssn = MasterList.Issn,
-                OldTitle = MasterList.Title,
-                Dateofchange = DateTime.Now,
-                NewShelfmark = ns,
-                NewIssn = ni,
-                NewTitle = nt,
-                LastIssue = Request.Form["LastIssue"].ToString(),
-                Reason = Request.Form["Reason"].ToString()
-              };
-              await _context.TitleChanges.AddAsync(titleChange);
-              await _context.SaveChangesAsync();
+
+                string ns = string.IsNullOrEmpty(Request.Form["NewShelfmark"].ToString()) ? MasterList.Shelfmark : Request.Form["NewShelfmark"].ToString();
+                string ni = string.IsNullOrEmpty(Request.Form["NewIssn"].ToString()) ? MasterList.Issn : Request.Form["NewIssn"].ToString();
+                string nt = string.IsNullOrEmpty(Request.Form["Title"].ToString()) ? MasterList.Title : Request.Form["Title"].ToString();
+                var titleChange = new TitleChange()
+                {
+                  OldShelfmark = MasterList.Shelfmark,
+                  OldIssn = MasterList.Issn,
+                  OldTitle = MasterList.Title,
+                  Dateofchange = DateTime.Now,
+                  NewShelfmark = ns,
+                  NewIssn = ni,
+                  NewTitle = nt,
+                  LastIssue = Request.Form["LastIssue"].ToString(),
+                  Reason = Request.Form["Reason"].ToString()
+                };
+                await _context.TitleChanges.AddAsync(titleChange);
+                await _context.SaveChangesAsync();
 
 
             }
             catch (Exception ex)
             {
-              ex.InnerException.ToString();
+                ex.InnerException.ToString();
             }
-
-
-          }
-          else
-          {
-            Msg = "Please enter a correct shelfmark format";
-            Pad = "...";
-            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-            return Page();
-          }
+      
             return Redirect("./Search/"); 
         }
 
@@ -105,13 +108,22 @@ namespace BL.ADS.CASOPS.WebApp.Pages
           
           if (!Regex.IsMatch(Request.Form["NewShelfmark"], @"^\d{4}(\.\d{6})"))
 			    {
-				    Msg = "Shelfmark format in correct";
+				    Msg = "Incorrect shelfmark format";
 				    Pad = "...";
-				    return Page();
+            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+            return Page();
 			    }
-          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+          var NewShelfmarkId = Request.Form["NewShelfmark"].ToString();
+          MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == NewShelfmarkId);
+          if (MasterList == null)
+          {
+            Msg = "Shelfmark not found ";
+            Pad = "...";
+            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+            return Page();
+          }
 
           return Redirect("./NewChangeTitle/?Id=" + Request.Form["NewShelfmark"]);
-    }
+        }
 	}
 }
