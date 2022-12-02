@@ -107,9 +107,9 @@ namespace BL.ADS.CASOPS.WebApp.Pages
                 { 
                   var titleChange = new TitleChange()
                   {
-                    OldShelfmark = "",
-                    OldIssn = "",
-                    OldTitle = "",
+                    OldShelfmark = ns,
+                    OldIssn = ni,
+                    OldTitle = nt,
                     Dateofchange = DateTime.Now,
                     NewShelfmark = MasterList.Shelfmark,
                     NewIssn = MasterList.Issn,
