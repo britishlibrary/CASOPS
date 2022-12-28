@@ -88,18 +88,17 @@ namespace BL.ADS.CASOPS.WebApp.Pages
 										     {
 											     x.Shelfmark,
 											     x.Issn,
-											     x.Title,
 											     x.Ddc,
-											     x.Sc,
-											     x.Lc
-										     });
+                           x.Lc,
+                           x.Title
+                         });
 
             using (var file = System.IO.File.CreateText(isTitles))
             {
               foreach (var result in results)
               {
                 file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + 
-                  result.Title + "\",\"" + result.Ddc + "\",\"" + result.Sc + "\",\"" + result.Lc + "\"")));
+                   result.Ddc + "\",\"" + result.Lc + "\",\"" + result.Title + "\"")));
               }
             }
 

@@ -102,7 +102,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
             + "\",\"" + result.Freq + "\",\""
             + "\",\"" + result.Cty + "\",\""
             + "\",\"" + result.Rr + "\",\""
-            + "\",\"" + result.Cs + "\",\"")));
+            + "\",\"" + result.Cs + "\"")));
           }
 
         }
