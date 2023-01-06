@@ -95,13 +95,13 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         {
           foreach (var result in results)
           {
-            file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + result.Title + "\",\""
-            + "\",\"" + result.Publisher + "\",\"" + result.Ddc + "\",\"" + result.Sc + "\",\"" + result.Lc + "\""
-            + "\",\"" + result.Col8 + "\",\""
-            + "\",\"" + result.Col9 + "\",\""
-            + "\",\"" + result.Freq + "\",\""
-            + "\",\"" + result.Cty + "\",\""
-            + "\",\"" + result.Rr + "\",\""
+            file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + result.Title 
+            + "\",\"" + result.Publisher + "\",\"" + result.Ddc + "\",\"" + result.Sc + "\",\"" + result.Lc 
+            + "\",\"" + result.Col8 
+            + "\",\"" + result.Col9 
+            + "\",\"" + result.Freq 
+            + "\",\"" + result.Cty 
+            + "\",\"" + result.Rr 
             + "\",\"" + result.Cs + "\"")));
           }
 
