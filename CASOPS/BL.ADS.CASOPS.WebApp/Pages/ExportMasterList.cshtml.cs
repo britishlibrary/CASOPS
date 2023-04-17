@@ -95,7 +95,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
         {
           foreach (var result in results)
           {
-            file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + result.Title 
+            file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + result.Title.Replace("\"", "\"\"")
             + "\",\"" + result.Publisher + "\",\"" + result.Ddc + "\",\"" + result.Sc + "\",\"" + result.Lc 
             + "\",\"" + result.Col8 
             + "\",\"" + result.Col9 

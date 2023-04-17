@@ -11,6 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using LINQtoCSV;
 //test comment by Peter 7
 
 namespace BL.ADS.CASOPS.WinSvc
@@ -246,9 +247,43 @@ namespace BL.ADS.CASOPS.WinSvc
 			Log.Information("Updated ImportFile table");
 
 		}
-
-		private async Task LoadEtocFileTable(List<string> lines)
+		private async Task GenerateDeletedRecords(IEnumerable<string> Ids)
 		{
+			CsvContext cc = new CsvContext();
+
+			CsvFileDescription outputFileDescription = new CsvFileDescription
+			{
+				SeparatorChar = '\t', // tab delimited
+				FirstLineHasColumnNames = false, // no column names in first record
+			};
+			List<string> results = new();
+			foreach (var Id in Ids)
+			{
+				var deletedrecord = _dbContext.MasterLists.Where(x => x.Shelfmark == Id).ToList().Select(x => new
+				{
+					x.Shelfmark,
+					x.Issn,
+					x.Title
+				});
+
+				//results.Add(deletedrecord);
+			}
+			//using (var file = System.IO.File.CreateText(@"C:\AOemp\Test.txt"))
+			//{
+			//	foreach (var result in deletedrecord)
+			//	{
+			//		file.WriteLine(string.Join("", (result.Shelfmark + "," + result.Issn + "," +
+			//			  result.Title )));
+			//	}
+			//}
+
+			//cc.Write(results, @"C:\AOemp\Test.txt", outputFileDescription);
+			await _dbContext.SaveChangesAsync();
+
+		}
+
+			private async Task LoadEtocFileTable(List<string> lines)
+			{
 			//need to delete from NewEtocFileTable first		
 			_dbContext.Database.ExecuteSqlRaw("Delete From New_Etoc_File", "");
 
@@ -277,7 +312,7 @@ namespace BL.ADS.CASOPS.WinSvc
 					}
 					string _issn = line.Split(',')[1];
 
-					if (!string.IsNullOrEmpty(_issn))
+					if (Regex.Match(_issn, @"\d+").Success)
 					{
 						_issn = _issn.Insert(4, "-");
 					}
