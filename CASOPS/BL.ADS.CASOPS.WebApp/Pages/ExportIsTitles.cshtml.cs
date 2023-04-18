@@ -98,7 +98,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages
               foreach (var result in results)
               {
                 file.WriteLine(string.Join("", ("\"" + result.Shelfmark + "\",\"" + result.Issn + "\",\"" + 
-                   result.Ddc + "\",\"" + result.Lc + "\",\"" + result.Title + "\"")));
+                   result.Ddc + "\",\"" + result.Lc + "\",\"" + result.Title.Replace("\"", "\"\"") + "\"")));
               }
             }
 
