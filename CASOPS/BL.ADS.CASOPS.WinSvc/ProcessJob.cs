@@ -311,7 +311,7 @@ namespace BL.ADS.CASOPS.WinSvc
 						status = "N";
 					}
 					string _issn = line.Split(',')[1];
-
+					//this comment is a check
 					if (Regex.Match(_issn, @"\d+").Success)
 					{
 						_issn = _issn.Insert(4, "-");
