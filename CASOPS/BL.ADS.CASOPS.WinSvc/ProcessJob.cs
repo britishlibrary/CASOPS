@@ -357,6 +357,7 @@ namespace BL.ADS.CASOPS.WinSvc
 				foreach (var uResult in uResults)
 				{
 					var mResult = _dbContext.MasterLists.Where(x => x.Shelfmark == uResult.Shelfmark).Single();
+					mResult.Shelfmark = uResult.Shelfmark;
 					mResult.Issn = uResult.Issn;
 					mResult.Title = uResult.Title;
 					mResult.Status = "l";
