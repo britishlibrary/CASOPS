@@ -6,6 +6,8 @@ using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
 using System.Text.RegularExpressions;
+using System;
+using Serilog;
 
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
@@ -39,17 +41,25 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             {
                 return NotFound();
             }
-            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == id);
-            MasterList.Ddc = Ddc;
-            string simpleddc = Ddc.Substring(0, 3);
+            try
+			      {
+                MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == id);
+                if (MasterList == null)
+                {
+                  return NotFound();
+                }
 
-            Codes myCode = await _context.Codes.FirstOrDefaultAsync(m => m.Ddc == simpleddc);
-            MasterList.Sc = myCode.Sc;
+                MasterList.Ddc = Ddc;
+                string simpleddc = Ddc.Substring(0, 3);
 
-            if (MasterList == null)
-            {
-                return NotFound();
+                Codes myCode = await _context.Codes.FirstOrDefaultAsync(m => m.Ddc == simpleddc);
+                MasterList.Sc = myCode.Sc;
             }
+            catch(Exception e)
+			      {
+                Log.Error(" error - {0)", e.Message);
+            }
+                       
             return Page();
         }
 
@@ -57,10 +67,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         // For more details, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
-            MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-            MasterList.Ddc = Request.Form["Ddc"].ToString();
-            MasterList.Sc = Request.Form["Sc"].ToString();
-            MasterList.Publisher = Request.Form["Pub"].ToString();
+           
             if (!ModelState.IsValid)
             {
                 return Page();
@@ -78,6 +85,12 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
 
             try
             {
+                MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
+                MasterList.Shelfmark = ShelfmarkId;
+                MasterList.Ddc = Request.Form["Ddc"].ToString();
+                MasterList.Sc = Request.Form["Sc"].ToString();
+                MasterList.Publisher = Request.Form["Pub"].ToString();
+                MasterList.Status = "l";
                 MasterList.Ddc = MasterList.Ddc.TrimEnd('.');
                 _context.Update(MasterList);
 
@@ -94,8 +107,12 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                     throw;
                 }
             }
+            catch (Exception ex)
+            {
+                Log.Error(" error - {0)", ex.Message);
+            }
 
-            return Redirect("../NoDdcSearch");
+             return Redirect("../NoDdcSearch");
         }
 
         private bool MasterListExists(string id)
