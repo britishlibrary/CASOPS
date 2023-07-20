@@ -92,6 +92,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 MasterList.Publisher = Request.Form["Pub"].ToString();
                 MasterList.Status = "l";
                 MasterList.Ddc = MasterList.Ddc.TrimEnd('.');
+
                 _context.Update(MasterList);
 
                 await _context.SaveChangesAsync();
