@@ -96,24 +96,17 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 _context.Update(MasterList);
 
                 await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!MasterListExists(MasterList.Shelfmark))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+
+                Log.Information("Added codes to: {0}", ShelfmarkId);
+
+                return Redirect("../NoDdcSearch");
             }
             catch (Exception ex)
             {
-                Log.Error(" error - {0)", ex.Message);
-            }
+              Log.Error(" Shelfmark : {0} - error - {1}", ShelfmarkId,ex.Message);
 
-             return Redirect("../NoDdcSearch");
+              return Page();
+            }
         }
 
         private bool MasterListExists(string id)
