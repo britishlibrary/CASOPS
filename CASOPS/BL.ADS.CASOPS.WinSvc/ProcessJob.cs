@@ -402,6 +402,7 @@ namespace BL.ADS.CASOPS.WinSvc
 					};
 
 					_dbContext.MasterLists.Add(ml);
+					Log.Information("New SH : {0}", nResult.Shelfmark);
 				}
 
 				await _dbContext.SaveChangesAsync();

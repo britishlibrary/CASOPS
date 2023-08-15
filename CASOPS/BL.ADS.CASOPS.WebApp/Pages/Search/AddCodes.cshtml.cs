@@ -57,7 +57,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
             }
             catch(Exception e)
 			      {
-                Log.Error(" error - {0)", e.Message);
+                Log.Error(" error - {0}", e.Message);
             }
                        
             return Page();
