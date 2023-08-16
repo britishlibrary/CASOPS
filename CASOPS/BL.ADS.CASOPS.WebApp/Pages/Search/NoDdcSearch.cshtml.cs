@@ -24,6 +24,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
         public async Task OnGetAsync()
         {
             MasterList = await _context.MasterLists.Where(x => x.Ddc == null || x.Ddc == "")
+                                                   .Where(s=> s.Status == "l")
                                                    .OrderBy(n => n.Shelfmark)
                                                    .ToListAsync();
         }
