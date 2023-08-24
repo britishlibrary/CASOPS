@@ -60,36 +60,7 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
               DdcMsg = "Incorrect Dewey Decimal Code format";
               return Page();
             }
-            //if (!Regex.IsMatch(Request.Form["Sc"].ToString(), @"^\w+"))
-            //{
-            //  ScMsg = "Incorrect Subject code format";
-            //  return Page();
-            //}
-
-            //try
-            //{
-            //  MasterList = await _context.MasterLists.FirstOrDefaultAsync(m => m.Shelfmark == ShelfmarkId);
-
-            //  MasterList.Ddc = Request.Form["Ddc"].ToString();
-
-            //  MasterList.Sc = Request.Form["Sc"].ToString();
-
-            //  _context.Update(MasterList);
-
-            //  await _context.SaveChangesAsync();
-            //}
-            //catch (DbUpdateConcurrencyException)
-            //{
-            //    if (!MasterListExists(MasterList.Shelfmark))
-            //    {
-            //        return NotFound();
-            //    }
-            //    else
-            //    {
-            //        throw;
-            //    }
-            //}
-
+            
             return Redirect("./AddCodes/?Id=" + MasterList.Shelfmark+"&Ddc=" + Request.Form["Ddc"].ToString());
         }
 

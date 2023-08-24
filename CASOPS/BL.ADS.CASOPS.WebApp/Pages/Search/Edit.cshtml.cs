@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using BL.ADS.CASOPS.Data2;
 using BL.ADS.CASOPS.Domain2;
 using System.Text.RegularExpressions;
+using Serilog;
 
 namespace BL.ADS.CASOPS.WebApp.Pages.Search
 {
@@ -108,10 +109,14 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
               MasterList.Ddc = Request.Form["Ddc"].ToString().Trim();
               MasterList.Sc = Request.Form["Sc"].ToString().Trim();
               MasterList.Status = Request.Form["Status"].ToString().Trim();
+
               _context.Update(MasterList);
+
               await _context.SaveChangesAsync();
-             }
-            catch (DbUpdateConcurrencyException)
+
+              return Redirect("./USearch/?Id=" + MasterList.Shelfmark);
+            }
+            catch (Exception ex)
             {
                 if (!MasterListExists(MasterList.Shelfmark))
                 {
@@ -119,11 +124,10 @@ namespace BL.ADS.CASOPS.WebApp.Pages.Search
                 }
                 else
                 {
-                    throw;
+                    Log.Error("Error in Edit - {0}", ex.Message);
+                    return Page();
                 }
             }
-
-            return Redirect("./USearch/?Id="+ MasterList.Shelfmark);
         }
 
         private bool MasterListExists(string id)
