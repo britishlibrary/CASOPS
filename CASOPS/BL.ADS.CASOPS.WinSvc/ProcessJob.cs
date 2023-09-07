@@ -84,6 +84,7 @@ namespace BL.ADS.CASOPS.WinSvc
 					Log.Information("Updating MasterList table");
 					Console.WriteLine("Updating MasterList table");
 					await UPdateMasterListTable();
+					await UpdateImportfile(rId);
 					_emailSender.SendEmailMessage("CASOPS Service","Master list table has been updated");
 					Log.Information("CASOPS Service:Master list table has been updated");
 				}
@@ -238,6 +239,18 @@ namespace BL.ADS.CASOPS.WinSvc
 			record.NumberOfDeletedTitles = deletedTitles.ToString(); 
 			record.NumberOfNewTitles = newTitles.ToString();
 			record.TotalNumberOfTitles = totalTitles.ToString();
+			record.Status = "Still Processing...";
+
+			_dbContext.ImportFiles.Update(record);
+
+			await _dbContext.SaveChangesAsync();
+
+		}
+		private async Task UpdateImportfile(int Id)
+		{
+			var record = _dbContext.ImportFiles.Where(x => x.Id == Id)
+																			 .Single();
+						
 			record.Status = "Loaded";
 
 			_dbContext.ImportFiles.Update(record);
@@ -247,6 +260,7 @@ namespace BL.ADS.CASOPS.WinSvc
 			Log.Information("Updated ImportFile table");
 
 		}
+
 		private async Task GenerateDeletedRecords(IEnumerable<string> Ids)
 		{
 			CsvContext cc = new CsvContext();
