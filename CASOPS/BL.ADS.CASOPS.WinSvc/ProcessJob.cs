@@ -366,14 +366,15 @@ namespace BL.ADS.CASOPS.WinSvc
 					.Select(g => g.First())
 					.ToList();
 
-				uResults.Reverse();
+				//uResults.Reverse();
 
 				foreach (var uResult in uResults)
 				{
 					var mResult = _dbContext.MasterLists.Where(x => x.Shelfmark == uResult.Shelfmark).Single();
-					var Ddc = mResult.Ddc;
-					var Sc = mResult.Sc;
-					var Pub = mResult.Publisher;
+					//var Ddc = mResult.Ddc;
+					//var Sc = mResult.Sc;
+					//var Pub = mResult.Sc;
+					Log.Information("Before Updated SH : {0}:{1}:{2}:{3}", mResult.Shelfmark, mResult.Ddc, mResult.Sc, mResult.Publisher);
 					mResult.Shelfmark = uResult.Shelfmark;
 					mResult.Issn = uResult.Issn;
 					mResult.Title = uResult.Title;
@@ -385,10 +386,10 @@ namespace BL.ADS.CASOPS.WinSvc
 					mResult.Cty = uResult.Cty;
 					mResult.Rr = uResult.Rr;
 					mResult.Cs = uResult.Cs;
-					mResult.Ddc= Ddc;
-					mResult.Sc= Sc ;
-					mResult.Publisher = Pub;
-					_dbContext.MasterLists.Update(mResult);
+					//mResult.Ddc= Ddc;
+					//mResult.Sc= Sc ;
+					//mResult.Publisher = Pub;
+					//_dbContext.MasterLists.Update(mResult);
 				}
 
 				await _dbContext.SaveChangesAsync();
